@@ -1,9 +1,10 @@
-// Walks every page of the real data with the default choices and checks that the walk ends, reaches every shape and can be undone.
+// Walks every page of a built site's data with the default choices and checks that the walk ends, reaches every shape and can be undone.
 const fs = require('fs');
 global.window = {};
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'site_src');
-const SITE = path.resolve(__dirname, '..', '..', '..', '..', '01 Current workflows', 'Process explorer (all workflows)');
+// the built site to test: SITE_DIR if set, else the demo built from examples/ (../../../site/demo)
+const SITE = process.env.SITE_DIR ? path.resolve(process.env.SITE_DIR) : path.resolve(__dirname, '..', '..', '..', 'site', 'demo');
 eval(fs.readFileSync(path.join(SITE, 'data.js'), 'utf8'));
 const D = window.DATA;
 const F = require(path.join(SRC, 'flow.js'));
@@ -64,3 +65,4 @@ D.pages.forEach(p => {
 });
 console.log(`splits taken as a whole: ${forksJoin} that meet again at a join, ${forksOpen} that never meet again (shown for a few steps); the biggest shows ${biggest} shapes`);
 console.log(bad ? 'PROBLEMS: ' + bad : 'ALL PAGES OK');
+process.exitCode = bad ? 1 : 0;

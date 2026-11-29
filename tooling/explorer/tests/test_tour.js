@@ -3,7 +3,8 @@ const fs = require('fs');
 global.window = {};
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'site_src');
-const SITE = path.resolve(__dirname, '..', '..', '..', '..', '01 Current workflows', 'Process explorer (all workflows)');
+// the built site to test: SITE_DIR if set, else the demo built from examples/ (../../../site/demo)
+const SITE = process.env.SITE_DIR ? path.resolve(process.env.SITE_DIR) : path.resolve(__dirname, '..', '..', '..', 'site', 'demo');
 eval(fs.readFileSync(path.join(SITE, 'data.js'), 'utf8'));
 const D = window.DATA, F = require(path.join(SRC, 'flow.js'));
 const P = {}; D.pages.forEach(p => { P[p.id] = p; });
@@ -54,4 +55,7 @@ console.log('actions:', actions);
 let seen = 0, total = 0;
 Object.keys(walk.states).forEach(pid => { const g = G(pid); seen += Object.keys(walk.states[pid].visited).length; total += g.ids.length - g.isolated.length; });
 console.log('pages visited:', Object.keys(walk.states).length, ' shapes seen', seen, 'of', total, 'on those pages; all pages total:', D.pages.filter(p => !p.empty).reduce((a, p) => a + (G(p.id).ids.length - G(p.id).isolated.length), 0));
-console.log('pages not reached:', D.pages.filter(p => !p.empty && !walk.states[p.id]).map(p => p.id + ' (' + p.name.trim() + ')').join('; ') || 'none');
+const notReached = D.pages.filter(p => !p.empty && !walk.states[p.id]);
+console.log('pages not reached:', notReached.map(p => p.id + ' (' + p.name.trim() + ')').join('; ') || 'none');
+// when the tour starts at the first page (the default), it must reach every page and every shape on them
+if (!process.argv[2]) process.exitCode = notReached.length || seen !== total ? 1 : 0;

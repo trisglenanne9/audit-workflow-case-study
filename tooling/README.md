@@ -29,6 +29,17 @@ python3 -m http.server -d ../site/demo 8000
 
 Open http://localhost:8000. If draw.io is not in the usual place, set `DRAWIO=/path/to/draw.io`.
 
+## Run the tests
+
+The tests walk the built demo the way the explorer's walk-through does. You need [Node.js](https://nodejs.org/) 16 or later. Run them from the `tooling/` folder after a build:
+
+```bash
+node explorer/tests/test_flow.js
+node explorer/tests/test_tour.js
+```
+
+`test_flow.js` checks that, on every page, the walk ends, reaches every shape and can be undone step by step. `test_tour.js` follows "Walk through the flow" from the first page across every hand-off and checks that it reaches every page and every shape. Each prints what it did and exits with code 1 if it finds a problem. To test another built site, set `SITE_DIR` to its folder.
+
 ## Use it on your own drawings
 
 Create an `explorer.json` next to your drawings:

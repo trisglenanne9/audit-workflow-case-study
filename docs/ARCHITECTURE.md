@@ -78,7 +78,9 @@ Pages load on demand. Once a page is on screen, the pages joined to it are fetch
 | Coverage report in `build.py` | every shape inside a lane is in the site |
 | `explorer/check_drawings.py` | warns when a newer drawing file sits beside the one the site is built from |
 | `explorer/tests/test_flow.js` | walks every page with the default choices: each walk ends, reaches every shape, and can be undone |
-| `explorer/tests/test_tour.js` | simulates "Walk through the flow" across all pages, as the app does |
+| `explorer/tests/test_tour.js` | simulates "Walk through the flow" from the first page, as the app does: it must reach every page and every shape |
+
+The two tests run on the built demo with Node.js (`node explorer/tests/test_flow.js` from `tooling/`) and exit with code 1 on any problem. `SITE_DIR` points them at another built site.
 
 ## Transcript cross-check
 
