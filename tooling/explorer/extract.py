@@ -3,7 +3,7 @@
 Only what the drawings and the register hold goes in: nothing is added by hand. Reviewer material (pink tags, the manager's comments,
 changes and open-question tables, the title and the legend) is left out of the cells, because it sits outside the lanes. The one thing
 kept of it is the link from each row of the manager's comment tables to the boxes that carry the same pink number (`review` of a page), so that
-the site can lead from a comment to the change and back (owner, 19 Nov 2026).
+the site can lead from a comment to the change and back.
 """
 import html, os, re, sys, collections, xml.etree.ElementTree as ET
 
@@ -116,8 +116,8 @@ def kind_of(c, cells):
     if shape == "offPageConnector":
         return "connector"
     if "multi-document" in shape:
-        # the white multi-document shape is an Excel file, or a Microsoft Forms form when its label ends "(Microsoft Forms)" (CLAUDE.md
-        # point 3); a form is listed with the documents, not with the Excel files (18 Nov 2026: the Staff Claim Form was listed as nothing)
+        # the white multi-document shape is an Excel file, or a Microsoft Forms form when its label ends "(Microsoft Forms)";
+        # a form is listed with the documents, not with the Excel files (a form used to be listed as nothing)
         return "document" if re.search(r"\(Microsoft Forms\)\s*$", t) else "excel"
     if shape == "document":
         return "document"
@@ -252,11 +252,10 @@ def page_key(wf, name):
 
 
 def review_rows(cells, order, layers, top, abs_geo, keep):
-    """the manager's comments of a page, row by row: the cells of the row in her table beside the lanes, the pink tags of the same number inside
-    the lanes, and the boxes those tags sit on (owner, 19 Nov 2026: "for all the manager's comments ... When I click on it, it can straight
-    away lead me to the change on the workflow"). A row is found by where its cells sit: the same top and height as the pink "Ref" cell, inside
+    """the manager's comments of a page, row by row: the cells of the row in the manager's table beside the lanes, the pink tags of the same number inside
+    the lanes, and the boxes those tags sit on, so that a comment leads straight to the change on the workflow. A row is found by where its cells sit: the same top and height as the pink "Ref" cell, inside
     the table's width. A tag's box is the shape its name says ("<box>-m3"), or else the shape it sits on the top-left corner of. The legend
-    above the lanes shows a sample tag, which is left out. {} when the page has no table of hers."""
+    above the lanes shows a sample tag, which is left out. {} when the page has no comment table."""
     ag = {c: abs_geo(c) for c in order if cells[c]["vertex"]}
     right = max(abs_geo(c)[0] + abs_geo(c)[2] for c in top)
     lanes_top = min(abs_geo(c)[1] for c in top)
@@ -356,8 +355,8 @@ def parse_page(wf_id, wf_name, idx, diagram):
         return None
 
     # A shape that sits inside a lane on the drawing belongs to that lane even when draw.io holds it as a loose shape on the page and not
-    # as a child of the lane (the HR system, Microsoft Forms and Power Automate symbols of 18 Nov 2026 were added that way, and the build
-    # skipped all 22 of them: the owner searched for HR system and found nothing). Only a shape on the page itself counts (not the inside of
+    # as a child of the lane (symbols pasted onto a drawing are often held that way, and an earlier build skipped them all, so a search
+    # for those systems found nothing). Only a shape on the page itself counts (not the inside of
     # another shape); the title, the legend and the tables lie outside the lanes, so they stay out.
     def abs_geo(cid):
         ax = ay = 0.0

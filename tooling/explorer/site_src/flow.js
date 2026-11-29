@@ -7,8 +7,7 @@
    part of the flow, so they are left out.
 
    A walk starts at the page's first shape and follows the arrows. Where the road splits, every road is shown at once, all the way to
-   the shape where they meet again (the "join"), and the walk goes on from there (owner, 18 Nov 2026: "I want all the paths to be seen",
-   then "you can next it when all of these connect to a process box"). Roads that never meet again are shown for a few steps and the walk
+   the shape where they meet again (the "join"), and the walk goes on from there. Roads that never meet again are shown for a few steps and the walk
    goes on along the main one ("the main path", the branch that carries most of the work). Whatever is left stays on a list
    ("other paths") that can be visited afterwards, so that every step of a page can be reached.
    ===================================================================== */
@@ -61,8 +60,8 @@
 
   // how much of the page lies beyond a shape, not counting what has been seen. The main path is the one with the most steps still to
   // see on this page: a road that only ends, or only hands over to another page, is seen whole on the picture at the split, so the walk
-  // does not stop on it (owner, 18 Nov 2026: "when I press next ... just go to the next process box that's involved"). Was: a road that
-  // led on to another page counted extra, so Next often left the page and the other answers had to be walked one by one afterwards.
+  // does not stop on it. Was: a road that led on to another page counted extra, so Next often left the page and the other answers had
+  // to be walked one by one afterwards.
   function reach(g, startId, vis, blockId) {
     var seen = {}, st = [startId], n = 0;
     while (st.length) {
@@ -245,8 +244,8 @@
     });
     g.entries.forEach(function (id) { if (!st.visited[id]) res.push({ type: 'entry', id: id, to: id }); });
     // what is left of this page comes first (the roads to steps not seen yet, then the flows of the page not started); a road that is
-    // only a hand-off to another page comes after them, so that a page is finished before the walk goes on (owner, 18 Nov 2026), and a
-    // way in from another page that leads only to steps already seen comes last. Was: the roads that led on to another page came first.
+    // only a hand-off to another page comes after them, so that a page is finished before the walk goes on, and a way in from another
+    // page that leads only to steps already seen comes last. Was: the roads that led on to another page came first.
     res.forEach(function (o, i) {
       o.hand = o.type === 'branch' && g.isOutConn(o.to);
       o.k = o.hand ? 2 : o.type === 'branch' ? 0 : reach(g, o.id, st.visited) > 1 ? 1 : 3;
@@ -257,8 +256,8 @@
   }
 
   // go to the start of one of those roads. For a branch the walk goes straight to the road's first step (the arrow from the shape that
-  // splits is the way it came), not back to the shape that splits: its answers were all on the picture already (owner, 18 Nov 2026:
-  // "you don't have to go through each path one by one"). Was: the walk stood on the shape that splits again, with that way marked.
+  // splits is the way it came), not back to the shape that splits: its answers were all on the picture already. Was: the walk stood on
+  // the shape that splits again, with that way marked.
   function jump(g, st, o) {
     if (o.type === 'branch') {
       var a = g.out[o.from][o.i];

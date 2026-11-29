@@ -225,7 +225,7 @@ def copy_atomic(src, dst):
 
 def tidy_site(pages_dir, img_dir, page_ids):
     """After a full export: page files of pages that no longer exist, and pictures that no page uses any more, go.
-    (Before 18 Nov 2026 the whole pages and img folders were deleted at the start of a build, so for about two minutes the site had no
+    (Earlier builds deleted the whole pages and img folders at the start of a build, so for about two minutes the site had no
     pictures: a walk through that crossed to another page ended, and a page opened then said it had no picture yet.)"""
     keep = {pid + ".js" for pid in page_ids}
     for name in os.listdir(pages_dir):

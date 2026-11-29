@@ -6,7 +6,7 @@
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-head: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-num: var(--font);
-  --bg: #f5f5f5; --panel: #ffffff; --panel-2: #f7f7f7; --panel-3: #ececec; /* plain black and white in light mode too (owner, 19 Nov 2026: "Since the dark mode is black and white, can you make the light mode black and white as well?"); was a blue-grey ground with an indigo accent */
+  --bg: #f5f5f5; --panel: #ffffff; --panel-2: #f7f7f7; --panel-3: #ececec; /* plain black and white in light mode too; was a blue-grey ground with an indigo accent */
   --line: #e4e4e4; --line-2: #cfcfcf;
   --text: #111111; --text-2: #4d4d4d; --text-3: #666666; /* 5.3:1 or more on every ground */
   --accent: #111111; --accent-hi: #333333; --accent-bg: #ececec; --accent-line: #b5b5b5; --on-accent: #ffffff;
@@ -17,7 +17,7 @@
   --ho: #111111; --ho-ui: #111111; --ho-sh: 0, 0, 0; /* a hand-off over a connector: its rings on the drawing, its rings on the page tabs, the shadow of its labels */
   --pri-glow: rgba(0, 0, 0, .25); /* the shadow under the main button */
   --green: #1f7a3a; --green-bg: #e3f3e7; --amber: #84560a; --amber-bg: #fcf0cf; --red: #a8362a; --red-bg: #fae8e5;
-  --wf: var(--accent); /* one colour for the three workflows (owner, 18 Nov 2026: "synchronize the colors"); the row and column labels say which workflow. Was: blue, green and orange. */
+  --wf: var(--accent); /* one colour for the three workflows; the row and column labels say which workflow. Was: blue, green and orange. */
   --k-excel: #1f8a4c; --k-document: #b98200; --k-system: #2c6bd6; --k-group: #555555; --k-register: #6b6b6b;
   --head-bg: var(--panel); --head-text: var(--text); --head-line: var(--line);
   --canvas: #e6e6e6; --dot: #cccccc;
@@ -32,7 +32,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0a0a; --panel: #121212; --panel-2: #1a1a1a; --panel-3: #242424; /* plain black and white, no colour theme (owner, 19 Nov 2026: "for the dark mode i dont want any theme to it ... just the basic black and white corporate colors"); was a blue-grey ground with a purple accent */
+    --bg: #0a0a0a; --panel: #121212; --panel-2: #1a1a1a; --panel-3: #242424; /* plain black and white, no colour theme; was a blue-grey ground with a purple accent */
     --line: #2a2a2a; --line-2: #3d3d3d;
     --text: #f5f5f5; --text-2: #b8b8b8; --text-3: #949494; /* 5.1:1 or more on every panel */
     --accent: #ffffff; --accent-hi: #e0e0e0; --accent-bg: #262626; --accent-line: #666666; --on-accent: #0a0a0a;
@@ -53,7 +53,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a0a0a; --panel: #121212; --panel-2: #1a1a1a; --panel-3: #242424; /* plain black and white, no colour theme (owner, 19 Nov 2026: "for the dark mode i dont want any theme to it ... just the basic black and white corporate colors"); was a blue-grey ground with a purple accent */
+  --bg: #0a0a0a; --panel: #121212; --panel-2: #1a1a1a; --panel-3: #242424; /* plain black and white, no colour theme; was a blue-grey ground with a purple accent */
   --line: #2a2a2a; --line-2: #3d3d3d;
   --text: #f5f5f5; --text-2: #b8b8b8; --text-3: #949494; /* 5.1:1 or more on every panel */
   --accent: #ffffff; --accent-hi: #e0e0e0; --accent-bg: #262626; --accent-line: #666666; --on-accent: #0a0a0a;
@@ -108,7 +108,7 @@ a { color: var(--accent); }
 .iconbtn { display: inline-flex; align-items: center; border: 1px solid var(--line-2); background: var(--panel); border-radius: 10px; height: 36px; padding: 0 14px; cursor: pointer; color: var(--text-2); white-space: nowrap; font-weight: 500; }
 .iconbtn:hover { color: var(--text); border-color: var(--text-3); }
 
-/* ---------- the "Updated" line at the right of the top bar (updated.js; owner's mockup of 18 Nov 2026) */
+/* ---------- the "Updated" line at the right of the top bar */
 .updbtn { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 36px; padding: 0 13px; border: 1px solid var(--line-2); border-radius: 999px;
   background: var(--panel); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .updbtn:hover { border-color: var(--text-3); }
@@ -182,7 +182,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .kv { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 12px; font-size: 13.5px; }
 .kv dt { color: var(--text-3); font-size: 12.5px; padding-top: 1px; }
 .kv dd { margin: 0; overflow-wrap: anywhere; }
-/* the two pages a connector joins, with the reason on the arrow between them (`handHtml()` in app.js; owner, 18 Nov 2026: "it's very unclear") */
+/* the two pages a connector joins, with the reason on the arrow between them */
 .hand { display: flex; flex-direction: column; margin: 4px 0 6px; }
 .hp { position: relative; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel-2); font: 600 14px/1.35 var(--font); overflow-wrap: anywhere; }
 .hp.here { border-color: var(--accent); background: var(--accent-bg); }
@@ -203,7 +203,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .maptools select { height: 38px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); padding: 0 12px; font: inherit; max-width: 340px; box-shadow: var(--shadow-s); cursor: pointer; }
 .maptools select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
 .mapfit { position: relative; margin-bottom: 0; }
-.map { --chan: 120px; --padl: 44px; --padr: 56px; --rowh: 44px; --rowgap: 40px; --padt: 66px; --padb: 14px; /* was --rowh 78px, --rowgap 66px (fixed rows): rows are as tall as their cards need (at least --rowh); the gap holds a letter (24 px) and an arrow head (12 px) */ --minnode: 196px; --maxw: 1180px; /* was 176px (150px on small screens) until the page tags carried the workflow, 18 Nov 2026: the wider tag needs the room, or a long page name is cut */
+.map { --chan: 120px; --padl: 44px; --padr: 56px; --rowh: 44px; --rowgap: 40px; --padt: 66px; --padb: 14px; /* was --rowh 78px, --rowgap 66px (fixed rows): rows are as tall as their cards need (at least --rowh); the gap holds a letter (24 px) and an arrow head (12 px) */ --minnode: 196px; --maxw: 1180px; /* was 176px (150px on small screens) until the page tags carried the workflow: the wider tag needs the room, or a long page name is cut */
   position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--chan);
   grid-template-rows: repeat(var(--nrows, 7), minmax(var(--rowh), auto)); row-gap: var(--rowgap);
@@ -234,7 +234,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .nst i.dm { width: 7px; height: 7px; transform: rotate(45deg); margin: 0 1.5px; }
 .node .hitn { position: absolute; top: -10px; right: -10px; background: var(--green); color: #fff; border-radius: 999px; font-size: 11.5px; font-weight: 700; padding: 2px 8px; box-shadow: var(--shadow); }
 .mapsvg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
-/* Quieter lines on the Big picture (owner, 19 Nov 2026: "use quieter lines on the big picture"): thin, pale lines until a page or a letter is
+/* Quieter lines on the Big picture: thin, pale lines until a page or a letter is
    pressed; the lines of what is pressed come up at full strength (.hl), the rest fade (.dim). Was: lines 2.2 px at full strength. The circle
    is smaller too ("draw it a little bit smaller"): radius 9 (`LR` in app.js) with 11.5 px letters and no shadow. Was: radius 12, 14 px letters,
    a shadow. */
@@ -252,17 +252,14 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .mapsvg .bd.dim { opacity: .2; }
 
 /* ---------- drawings */
-/* The page tabs below the drawing, as in draw.io. Built a third time on 18 Nov 2026 (owner: "It's hard to see the processes that connects",
-   then "A, three rows"): one row for each workflow with every page named; the open page is filled; a page joined to it by a connector is
+/* The page tabs below the drawing, as in draw.io. Built a third time: one row for each workflow with every page named; the open page is filled; a page joined to it by a connector is
    purple, with a tag above it that gives "from" and "to" and the connector letters (`markTab()` in app.js). Every tab is the same size and
-   the tabs stand in columns, so that their borders line up from row to row (owner, 18 Nov 2026: "you don't have to fill the whole page
-   ... align the borders. Make the boxes the same size"): as many columns as the workflow with the most pages has (`--cols`, set in
+   the tabs stand in columns, so that their borders line up from row to row: as many columns as the workflow with the most pages has (`--cols`, set in
    `buildPageList()`), a shorter row ends early, and a long name takes two lines. Was, for an hour: each tab as wide as its name, filling
    the row, so the borders did not line up. Before that: a switch for the three workflows and one row of tabs for the open workflow only;
    and before that, three rows of bordered pills with no links marked. */
-/* kept low (owner, 18 Nov 2026: "make the footer shorter in height, it takes too much space"): 32-pixel tabs, 9 pixels between rows. The
-   "from/to" tags with the connector letters are gone (owner, 18 Nov 2026: "just highlight the tabs involved instead of putting that to A to P.
-   What does that mean?"), so the room they needed went back to the drawing: was 12 pixels between rows and 12 above the first. Nothing chosen:
+/* kept low: 32-pixel tabs, 9 pixels between rows. The
+   "from/to" tags with the connector letters are gone, so the room they needed went back to the drawing: was 12 pixels between rows and 12 above the first. Nothing chosen:
    the pages joined to the open one are tinted purple (`.link`). A connector chosen: only the page it leads to is lit (`.aim`). */
 .pagebar { position: relative; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px 7px; display: flex; flex-direction: column; gap: 9px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .pgrow { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; min-width: calc(144px + var(--cols, 7) * 160px + (var(--cols, 7) - 1) * 7px); } /* a window narrower than that scrolls the whole bar, so the columns stay in line */
@@ -283,8 +280,8 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .ptb.aim { border-color: var(--link-hl); background: var(--purple-bg); font-weight: 650; box-shadow: 0 0 0 3px color-mix(in srgb, var(--link-hl) 28%, transparent); }
 .ptb.aim .pn { background: var(--link-hl); color: var(--on-link); }
 .canvaswrap { display: flex; flex-direction: column; min-width: 0; height: 100%; }
-/* the page's name no longer stands at the left of this row (owner, 18 Nov 2026): the buttons stay at the right end */
-/* slimmed on 18 Nov 2026 (owner: "make this header a bit smaller"): the row was 55 px high, it is 37 px now; smaller buttons, less padding */
+/* the page's name no longer stands at the left of this row: the buttons stay at the right end */
+/* slimmed: the row was 55 px high, it is 37 px now; smaller buttons, less padding */
 .ctools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 4px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; font-size: 13px; }
 .ctools button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; height: 28px; min-width: 28px; padding: 0 10px; cursor: pointer; color: var(--text-2); font-weight: 500; font-size: 13px; }
 .ctools button:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
@@ -298,8 +295,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .svghost { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 12px 40px rgba(0, 0, 0, .16); color-scheme: light; }
 .svghost svg { display: block; }
 .svghost g.hot { cursor: pointer; }
-/* The header bars of the lanes (INTERNAL or EXTERNAL, the department, the role) stay at the top of the picture while it is moved up or down
-   (owner, 18 Nov 2026: "hard code the headers in the swim lane diagram so that when I scroll ... I can see the headers wherever I go").
+/* The header bars of the lanes (INTERNAL or EXTERNAL, the department, the role) stay at the top of the picture while it is moved up or down.
    A copy of those bars only (`buildStick()` in app.js), laid over the real bars; it follows the picture sideways and in size, and takes the
    top of the window (class `pin`, with a shadow) once the real bars have gone off it. Each bar's title slides to stay in view. */
 .stick { position: absolute; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none; }
@@ -308,7 +304,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .stick.pin .stickin { box-shadow: 0 5px 9px -3px rgba(0, 0, 0, .38); }
 .stickin svg { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-2); }
-/* the side scroll bar of the drawing (app.js, updScroll; owner, 18 Nov 2026): the thumb shows where the window is on the page */
+/* the side scroll bar of the drawing: the thumb shows where the window is on the page */
 .vscroll { position: absolute; top: 6px; bottom: 6px; right: 4px; width: 12px; z-index: 5; border-radius: 99px; cursor: default; touch-action: none;
   background: color-mix(in srgb, var(--text) 9%, transparent); transition: background .15s; }
 .vscroll[hidden] { display: none; }
@@ -380,14 +376,14 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
   .pgrow { grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: calc(var(--cols, 7) * 160px + (var(--cols, 7) - 1) * 7px); } /* the workflow's name goes above its row */
 }
 
-/* ---------- the panel beside a drawing: where the page's connectors lead, and the box chosen (the notes cards were taken out, 18 Nov 2026) */
+/* ---------- the panel beside a drawing: where the page's connectors lead, and the box chosen */
 .panel > h3:first-child { margin-top: 0; }
 .selcard { border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; }
 .selh { display: flex; align-items: center; gap: 10px; font-weight: 650; margin-bottom: 10px; }
 .selcard p { margin: 0; }
 
 /* =====================================================================
-   Walk through and motion (added 18 Nov 2026)
+   Walk through and motion
    ===================================================================== */
 .ic.fill { fill: currentColor; stroke: none; }
 .ctools .walkbtn { display: inline-flex; align-items: center; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; padding: 0 12px 0 10px; box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -399,8 +395,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 
 /* while walking, the drawing takes the whole width */
 #view-draw.walking { grid-template-columns: minmax(0, 1fr); }
-/* with no box chosen, the panel beside the drawing is hidden and the drawing takes the whole width (owner, 18 Nov 2026: "Hide this right
-   sidebar unless I press on something"); `showPanel()` in app.js sets the class */
+/* with no box chosen, the panel beside the drawing is hidden and the drawing takes the whole width; `showPanel()` in app.js sets the class */
 #view-draw.nopanel { grid-template-columns: minmax(0, 1fr); }
 #view-draw.nopanel > .panel { display: none; }
 #view-draw.walking .pagebar, #view-draw.walking .panel { display: none; }
@@ -426,7 +421,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .wtime, .wsub { font-size: 13px; color: var(--text-2); margin: 7px 0 0; }
 .wlead { display: flex; align-items: center; gap: 12px; }
 /* another box that leads into this one and is off the screen (`wFarWays()` in app.js): a plain sentence, then the box's own words (up to two
-   lines, never cut mid-line) behind "Go to" (owner, 18 Nov 2026: "Also reached from, out of view ... so unclear") */
+   lines, never cut mid-line) behind "Go to" */
 .wfail { color: var(--red); font-weight: 600; }
 .walso { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 10px 0 2px; }
 .wal { font-size: 13px; font-weight: 600; color: var(--text-2); }
@@ -476,13 +471,13 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .wbr.hv { stroke-width: 7; fill: color-mix(in srgb, var(--bc) 14%, transparent); }
 .wpill { pointer-events: none; }
 .wpill rect { fill: var(--bc); }
-.wpill text { fill: #fff; font: 600 10.5px "Segoe UI", Arial, sans-serif; letter-spacing: .02em; text-anchor: middle; dominant-baseline: central; } /* was 700 13.5px, in a box 26 px high (owner, 19 Nov 2026: "put a small box in it") */
+.wpill text { fill: #fff; font: 600 10.5px "Segoe UI", Arial, sans-serif; letter-spacing: .02em; text-anchor: middle; dominant-baseline: central; } /* was 700 13.5px, in a box 26 px high */
 .wpill.hv rect { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .4)); }
 .wnext.yes { stroke: #1f7a3a; } .wnext.no { stroke: #c0342b; } .wnext.n { stroke: var(--tone-n); }
 .wnext.pv { stroke-width: 7; }
 .wans .wbtn:not(.pri) b.yes { background: color-mix(in srgb, #1f7a3a 17%, var(--panel)); color: color-mix(in srgb, #1f7a3a 62%, var(--text)); }
 .wans .wbtn:not(.pri) b.no { background: color-mix(in srgb, #c0342b 15%, var(--panel)); color: color-mix(in srgb, #c0342b 62%, var(--text)); }
-/* a split (owner, 18 Nov 2026: "all the paths to be seen"): the roads are listed on the card, not as buttons, because Next takes them all;
+/* a split: the roads are listed on the card, not as buttons, because Next takes them all;
    the shape where they meet again has a dashed ring */
 .wbr.n2, .wpill.n2 { --bc: #0e7490; } .wbr.n3, .wpill.n3 { --bc: #b45309; } .wbr.n4, .wpill.n4 { --bc: #1d4ed8; } .wbr.n5, .wpill.n5 { --bc: #475569; }
 .wnext.n2 { stroke: #0e7490; } .wnext.n3 { stroke: #b45309; } .wnext.n4 { stroke: #1d4ed8; } .wnext.n5 { stroke: #475569; }
@@ -498,7 +493,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .wpath b.n4 { background: color-mix(in srgb, #1d4ed8 14%, var(--panel)); color: color-mix(in srgb, #1d4ed8 66%, var(--text)); }
 .wpath b.n5 { background: color-mix(in srgb, #475569 16%, var(--panel)); color: color-mix(in srgb, #475569 75%, var(--text)); }
 .wpath span { font-size: 13.5px; line-height: 1.35; }
-/* "Walk from here": just above a pressed step, it starts the walk through on that box (owner, 20 Nov 2026) */
+/* "Walk from here": just above a pressed step, it starts the walk through on that box */
 .walkhere { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-family: inherit; font-size: 13px; font-weight: 600;
   line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
@@ -506,7 +501,7 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); backgroun
 .walkhere:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
 .walkhere:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .walkhere[hidden] { display: none; }
-/* each row of the walk card is a button that goes to its box (owner, 20 Nov 2026) */
+/* each row of the walk card is a button that goes to its box */
 button.wpath { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .12s, background-color .12s; }
 button.wpath:hover { border-color: var(--accent-line); background: var(--accent-bg); }
 button.wpath:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -545,7 +540,7 @@ button.wpath:active { transform: translateY(1px); }
 .item.off::after { content: none; } /* nothing opens, so no arrow */
 .item.off:hover { background: transparent; }
 
-/* the map: the lines stay still (owner, 18 Nov 2026: no moving lines); a chosen letter pulses three times */
+/* the map: the lines stay still; a chosen letter pulses three times */
 .mapsvg .lk { transition: opacity .3s, stroke-width .2s; }
 .mapsvg .bd circle { transition: fill .15s, stroke .15s; }
 .mapsvg .bd.on circle { animation: bdpulse 1.3s ease-out 3; transform-box: fill-box; transform-origin: center; }
@@ -586,7 +581,7 @@ button.wpath:active { transform: translateY(1px); }
   .ctools .cmtbtn .ic { margin-right: 0; }
 }
 
-/* ---------- comment board (comments.js; owner, 18 Nov 2026: a shared board with pins and Open/Done, kept by _worker.js).
+/* ---------- comment board (comments.js: a shared board with pins and Open/Done, kept by _worker.js).
    To take the board out, remove this section, the #cmtBtn button and the comments.js script tag. */
 :root { --pin: #c2255c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pin: #f06595; } }
@@ -630,7 +625,7 @@ button.wpath:active { transform: translateY(1px); }
 .cmt .btn.ghost { background: transparent; border-color: transparent; color: var(--red); box-shadow: none; }
 .cmt .btn.ghost:hover { background: var(--red-bg); color: var(--red); border-color: var(--red); }
 .cmt-list { list-style: none; margin: 0; padding: 0; }
-/* Open and Closed (owner, 20 Nov 2026) */
+/* Open and Closed */
 .cmt-tabs { display: flex; gap: 4px; margin: 0 0 12px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
 .cmt-tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border: 0; border-radius: 7px; background: transparent;
   color: var(--text-2); font: 600 13px var(--font); cursor: pointer; }
@@ -666,7 +661,7 @@ button.wpath:active { transform: translateY(1px); }
 .cmt-lb img { max-width: min(1100px, 100%); max-height: 100%; background: #fff; border-radius: 10px; box-shadow: var(--shadow-l); }
 
 /* =====================================================================
-   MORE ROOM FOR THE DRAWING (proposal of 19 Nov 2026, not yet approved)
+   MORE ROOM FOR THE DRAWING
    A slimmer top bar that also holds the drawing tools (the row of tools above the drawing is gone), a slim page bar with the old three rows
    in a pop-up above it, and one thin lane strip that keeps its size at any zoom. Everything here overrides the rules above. To go back,
    delete this block and restore index.html and app.js.
@@ -686,7 +681,7 @@ button.wpath:active { transform: translateY(1px); }
 .top .ctools button { height: 30px; }
 body:not([data-view="draw"]) .top .ctools { display: none; }
 body[data-view="draw"] .search { flex: 0 1 230px; margin-left: 0; }
-body.walking #pe-pins { display: none; } /* (the Comments button stays in a walk through: pressing it ends the walk and opens the board; owner, 19 Nov 2026) */
+body.walking #pe-pins { display: none; }
 
 /* ---------- the slim page bar */
 .split3 > .pgdock { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 20; min-width: 0; }
@@ -764,12 +759,11 @@ body.walking #pe-pins { display: none; } /* (the Comments button stays in a walk
 }
 
 /* =====================================================================
-   THE OVERVIEW (proposal, 19 Nov 2026): the page in miniature at the bottom right of the drawing window, with a thin frame for the part in view.
+   THE OVERVIEW: the page in miniature at the bottom right of the drawing window, with a thin frame for the part in view.
    Made from the site's own tokens. To take it out: delete this block, the #mini and #miniShow markup in index.html and the "overview" part of app.js.
    ===================================================================== */
 .mini { position: absolute; right: 24px; bottom: 14px; z-index: 4; padding: 5px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
-/* The overview is a plan drawn from the page's data, in the site's own colours, so that it is never white on white (owner, 19 Nov 2026: "it sometimes turns
-   all white so I can't see it when I'm on light mode"). Lanes are bands, boxes are solid marks; the frame has a ring of the panel colour round it. Was: the
+/* The overview is a plan drawn from the page's data, in the site's own colours, so that it is never white on white. Lanes are bands, boxes are solid marks; the frame has a ring of the panel colour round it. Was: the
    page's picture shrunk to 150 by 200 on a white box, with a 1.5 px frame. */
 .minimap { position: relative; display: block; overflow: hidden; border-radius: 4px; background: var(--panel-2); cursor: pointer; touch-action: none; }
 .mmsvg { display: block; position: absolute; left: 0; top: 0; pointer-events: none; user-select: none; }
@@ -783,7 +777,7 @@ body.walking #pe-pins { display: none; } /* (the Comments button stays in a walk
 .minishow { position: absolute; right: 24px; bottom: 14px; z-index: 4; width: 28px; height: 28px; box-shadow: var(--shadow-s); }
 #view-draw.walking .mini, #view-draw.walking .minishow { display: none; }
 
-/* ---------- the manager's comments lead to the change (owner, 19 Nov 2026: "for all the manager's comments ... When I click on it, it can straight away lead me to the change on the workflow").
+/* ---------- the manager's comments lead to the change.
    A row of her table (and her pink tag on a box) can be pressed: the row lights up under the pointer, the boxes it asked for get a pink ring, and a bar at the foot of the
    drawing names the comment. The pink is the pink of her tags on the drawing, which stays white in every theme, so these colours are the same in light and dark.
    To take it out: this section, the #rvBar element in index.html and the block "the manager's comments lead to the change" in app.js. */
@@ -806,13 +800,12 @@ body.walking #pe-pins { display: none; } /* (the Comments button stays in a walk
 .rvbtn.x { padding: 6px 9px; font-size: 15px; line-height: 1; color: var(--text-2); }
 @media (max-width: 640px) { .rvbar { flex-wrap: wrap; justify-content: center; } }
 
-/* No text selection in the drawing window (owner, 20 Nov 2026: "when I drag across the drawings, it gets highlighted automatically ... it's just disturbing
-   the view"). Dragging moves the drawing, so the browser's own selection of its text must not start there. The side panel, the comment panel and the
+/* No text selection in the drawing window. Dragging moves the drawing, so the browser's own selection of its text must not start there. The side panel, the comment panel and the
    search box are outside the window and stay selectable. */
 .viewport, .viewport * { -webkit-user-select: none; user-select: none; }
 .viewport input, .viewport textarea { -webkit-user-select: text; user-select: text; }
 
-/* Where a comment was made: page and department, highlighted on each card (owner, 22 Nov 2026) */
+/* Where a comment was made: page and department, highlighted on each card */
 .cmt-where { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0 8px; padding: 7px 10px; border-radius: 8px; background: var(--panel-3); font-size: 12.5px; }
 .cmt-where dt { color: var(--text-2); }
 .cmt-where dd { margin: 0; font-weight: 650; color: var(--text); overflow-wrap: anywhere; }

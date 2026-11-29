@@ -2,7 +2,7 @@
 usage: python compare.py <qwen.jsonl> <whisper.md|txt> <label> <out.md> [max_flags]
 For each Qwen chunk (about 28 s) the Whisper segments whose start falls in the chunk are joined and both texts are
 reduced to content words (stop words dropped). Reported per chunk: word overlap (Jaccard), negation counts, Chinese
-characters in Qwen, loops. This is agreement, not accuracy: neither side is the truth, only the owner's listening is.
+characters in Qwen, loops. This is agreement, not accuracy: neither side is the truth, only the analyst's listening is.
 """
 import sys, re, json, collections
 
@@ -116,7 +116,7 @@ md = [f"# Qwen3-ASR-1.7B against Whisper: {label}", "",
       f"- Chunks with a loop (3 identical sentences in a row): Qwen {len(lq)}, Whisper {len(lw)}",
       f"- Language label Qwen gave to chunks: " + ", ".join(f"{k or 'none'} {v}" for k, v in langs.most_common()),
       "", "Agreement is not accuracy: neither text is the truth. A low overlap means the two machines disagree, "
-      "not which one is right. Only the owner's listening settles a line.", ""]
+      "not which one is right. Only the analyst's listening settles a line.", ""]
 
 
 def block(title, lst, key):

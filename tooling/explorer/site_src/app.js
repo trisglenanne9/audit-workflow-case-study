@@ -45,8 +45,8 @@
   const HOW = { records: 'Records', reads: 'Reads', uses: 'Uses' };
 
   function pageNo(p) { const m = /^\s*([0-9]+|[A-Z])\./.exec(p.name); return m ? m[1] : ''; }
-  // The tag on a page card is the workflow's short name and the page's number or letter ("AUD 1", "AUD 2", "CS A"),
-  // so the letter A on two workflows, and a connector's circled A, cannot be taken for one another (owner, 18 Nov 2026).
+  // The tag on a page card is the workflow's short name and the page's number or letter ("AUD 1", "AUD 2", "CS A"), so
+  // the letter A on two workflows, and a connector's circled A, cannot be taken for one another.
   const WF_TAG = D.wfTags || {};
   function pageTag(p) { const n = pageNo(p); return n ? (WF_TAG[p.wf] || String(p.wf).toUpperCase()) + ' ' + n : ''; }
   function pageShort(p) { return p.name.replace(/^\s*([0-9]+|[A-Z])\.\s*/, ''); }
@@ -88,7 +88,6 @@
     view = v;
     document.body.setAttribute('data-view', v); // the drawing tools in the top bar show in the Drawings view only
     updMini(); // (the overview of the page belongs to the Drawings view)
-    // (the "All pages" tray is no longer closed here: it closes only from its own button, owner, 20 Nov 2026)
     if (v !== 'draw' && walk) wStop(false); // leaving the drawings ends a walk through
     $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false'));
     $('#view-map').hidden = v !== 'map'; $('#view-draw').hidden = v !== 'draw'; $('#view-files').hidden = v !== 'files';
@@ -173,8 +172,7 @@
         </span></button>`;
     });
     map.innerHTML = html;
-    // a press shows the pages this one connects to; a second press on the same page shows every page again (owner, 20 Nov 2026: "when i
-    // click the same box again, it will automatically show all the processes on the screen")
+    // a press shows the pages this one connects to; a second press on the same page shows every page again
     $$('.node', map).forEach(n => n.addEventListener('click', () => go(mapSel && mapSel.type === 'page' && mapSel.id === n.dataset.p ? '#map' : '#map/page/' + n.dataset.p)));
     // highlight select
     const sel = $('#hlSel');
@@ -191,11 +189,11 @@
   }
 
 ﻿  // The connectors are drawn as straight lines with right-angle corners. Each page sits in a cell of the
-  // grid (POS), so a route is chosen from where the two cells are: straight down or across when they touch,
-  // one corner when the way is clear, otherwise round the left channel, the top or the right edge. Two columns apart
-  // (aud-1 to cs-B) the line goes out into the channel, down it to the gap between two rows, along the gap and in at the top
-  // or the bottom of the page, so that no line runs behind a page. The letters are placed last (proposal, 19 Nov 2026): each on
-  // its own line, never on a page and never on another letter.
+  // grid (POS), so a route is chosen from where the two cells are: straight down or across when they touch, one corner when the
+  // way is clear, otherwise round the left channel, the top or the right edge. Two columns apart (aud-1 to cs-B) the line goes
+  // out into the channel, down it to the gap between two rows, along the gap and in at the top or the bottom of the page, so
+  // that no line runs behind a page. The letters are placed last: each on its own line, never on a page and never on another
+  // letter.
   function drawLinks() {
     const map = $('#mapgrid'); const svg = $('#mapsvg');
     if (!map || !svg || $('#view-map').hidden) return;
@@ -369,7 +367,7 @@
     // The letters, placed with every line known: each stays on its own line, at least 28 px from every other letter, clear of every page
     // and, when there is room, clear of the other lines. A letter that cannot sit where it would like slides along its line (other
     // stretches included) to the nearest free place. The lines with the fewest places are placed first.
-    const LR = 9, LMIN = 28; // the circle's radius (owner, 19 Nov 2026: "draw it a little bit smaller"; was 12)
+    const LR = 9, LMIN = 28; // the circle's radius (was 12)
     function placeLetters(lines) {
       const segs = [];
       lines.forEach((L, li) => { for (let i = 0; i < L.pts.length - 1; i++) segs.push({ li: li, x1: L.pts[i][0], y1: L.pts[i][1], x2: L.pts[i + 1][0], y2: L.pts[i + 1][1] }); });
@@ -430,9 +428,9 @@
     applyMapState();
   }
 
-  // The map fits the window in both directions (proposal, 19 Nov 2026). The layout is tried at its natural width and at wider ones (a wider
-  // map has wider cards, so fewer lines in a name and shorter rows) and the width that can be shown biggest wins. The scale never goes below
-  // MAP_FLOOR; below it the map scrolls. In a window narrower than the three columns need it scrolls sideways, as before.
+  // The map fits the window in both directions. The layout is tried at its natural width and at wider ones (a wider map has wider cards, so
+  // fewer lines in a name and shorter rows) and the width that can be shown biggest wins. The scale never goes below MAP_FLOOR; below it the
+  // map scrolls. In a window narrower than the three columns need it scrolls sideways, as before.
   const MAP_FLOOR = 0.7;
   function fitMap() {
     const map = $('#mapgrid'), fitBox = $('#mapfit'), wrap = $('.mapwrap');
@@ -534,11 +532,10 @@
     return `<li><button class="item" data-go="${target}"><span class="l" style="display:flex;gap:8px;align-items:center">${letterHtml(c.letter)}<span>${c.dir === 'out' ? 'To ' : 'From '}${esc(name)}</span></span><span class="s">${esc(why)}</span></button></li>`;
   }
 
-  // The two pages a connector joins, with the reason on the arrow between them (owner, 18 Nov 2026, pressing connector D on the Big picture:
-  // "management accounts received ... how does that link to the pricing, fee agreement, and discount request ... it's very unclear").
-  // Before: the reason was the heading and the pages were two small rows, so "management accounts received" read as a thing with no link
-  // to pricing. The reason is the receiving connector's own words (they say what has happened: "management accounts received").
-  // here: the page that is open, marked.
+  // The two pages a connector joins, with the reason on the arrow between them. Before: the reason was the heading and the pages were two
+  // small rows, so "management accounts received" read as a thing with no link to pricing. The reason is the receiving connector's own words
+  // (they say what has happened: "management accounts received").
+  // `here`: the page that is open, marked.
   function handHtml(l, here) {
     const s = PAGES[l.src], t = PAGES[l.dst], why = l.carries && l.carries !== t.name && l.carries !== s.name ? l.carries : '';
     const box = (p, o) => `<div class="hp${here === p.id ? ' here' : ''}">${esc(pageLabel(p).replace(WF[p.wf].name + ' · ', o && o.wf === p.wf ? '' : WF[p.wf].name + ' · '))}${here === p.id ? '<span class="hh">this page</span>' : ''}</div>`;
@@ -573,11 +570,10 @@
   let wPills = []; // the labels of a decision's answers, drawn on the picture; each keeps about the same size on screen at any zoom
   const vp = $('#viewport'), host = $('#svghost'), vscroll = $('#vscroll'), vthumb = $('#vthumb');
 
-  // The page tabs sit below the drawing, as in draw.io. Built a third time on 18 Nov 2026 (owner: "I don't like the design of the footer
-  // ... It's hard to see the processes that connects", then "A, three rows" of three designs shown as pictures): one row for each
-  // workflow, every page with its number or letter and its name, the open page filled, and the pages joined to it by a connector in
-  // purple, with "from" and "to" and the connector letters on a tag above the tab. Was: a switch for the three workflows and one row of
-  // tabs for the open workflow only (the other workflows' pages were hidden); before that, three rows of bordered pills with no links.
+  // The page tabs sit below the drawing, as in draw.io. Built a third time: one row for each workflow, every page with its number or
+  // letter and its name, the open page filled, and the pages joined to it by a connector in purple, with "from" and "to" and the
+  // connector letters on a tag above the tab. Was: a switch for the three workflows and one row of tabs for the open workflow only (the
+  // other workflows' pages were hidden); before that, three rows of bordered pills with no links.
   function buildPageList() {
     $('#pageList').style.setProperty('--cols', String(Math.max.apply(null, D.workflows.map(w => w.pages.length)))); // one column for each page of the longest workflow
     $('#pageList').innerHTML = D.workflows.map(w => `<div class="pgrow" data-wf="${esc(w.id)}"><span class="pgwf">${esc(w.name)}</span><div class="pgs" role="tablist" aria-label="Pages of ${esc(w.name)}">${w.pages.map(id => {
@@ -588,7 +584,7 @@
     $$('#pageList .ptb[data-p]').forEach(b => b.addEventListener('click', () => { go('#draw/' + b.dataset.p); })); // (the tray stays open when a page is picked from it)
   }
 
-  // ---- the slim page bar (proposal, 19 Nov 2026): the three rows above stay as they were, but they open as a pop-up over the foot of the drawing
+  // ---- the slim page bar: the three rows above stay as they were, but they open as a pop-up over the foot of the drawing
   // from the "All pages" button. The bar itself says which page is open, offers the previous and the next page of the workflow, and lists the
   // pages joined to this one (the same pages the tabs tint), so the joins can be seen and used without opening the rows.
   const pgDock = $('#pgDock'), pageListEl = $('#pageList'), pgAll = $('#pgAll'), pgCur = $('#pgCur'), pgChips = $('#pgChips'), pgMore = $('#pgMore');
@@ -600,8 +596,8 @@
   pgAll.addEventListener('click', () => popOpen(pageListEl.hidden));
   pgMore.addEventListener('click', () => popOpen(true));
   // The tray used to close when anything outside it was pressed (also when the drawing was dragged) and on Esc. It stays open now until the
-  // "All pages" button is pressed again, for people who want it open while they go through the workflow (owner, 20 Nov 2026: "do not make it
-  // disappear when I click away from it"). Esc is left to the other things it closes (a comment's change, the "Open in ...?" question).
+  // "All pages" button is pressed again, for people who want it open while they go through the workflow. Esc is left to the other things it
+  // closes (a comment's change, the "Open in ...?" question).
   [pgPrev, pgNext].forEach(b => b.addEventListener('click', () => { if (b.dataset.p) go('#draw/' + b.dataset.p); }));
   pgChips.addEventListener('click', e => { const c = e.target.closest('.pgchip'); if (c) go('#draw/' + c.dataset.p); });
   function paintPgBar(id) {
@@ -629,9 +625,9 @@
     cs.forEach((c, i) => { c.hidden = i >= shown; });
     pgMore.hidden = false; pgMore.textContent = '+' + (cs.length - shown); pgMore.title = (cs.length - shown) + ' more joined pages: open all pages';
   }
-  // The tabs carry no connector letters any more (owner, 18 Nov 2026: "maybe you can just highlight the tabs involved instead of putting
-  // that to A to P. What does that mean?"). Nothing chosen: the tabs of the pages joined to the open page are tinted purple. A connector
-  // chosen: only the tab that connector leads to (or comes from) is lit, and the other tints go out, so the bar shows just what was pressed.
+  // The tabs carry no connector letters any more. Nothing chosen: the tabs of the pages joined to the open page are tinted purple. A
+  // connector chosen: only the tab that connector leads to (or comes from) is lit, and the other tints go out, so the bar shows just what
+  // was pressed.
   let curLinks = {};
   function pageLinks(id) { // the other pages joined to a page by a pair of connectors
     const m = {};
@@ -711,16 +707,15 @@
   function cellG(id) { return svgEl ? svgEl.querySelector('g[data-cell-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]') : null; }
   function apply() { host.style.transform = `translate(${T.x}px,${T.y}px) scale(${T.s})`; if (wPills.length) placePills(); updStick(); updScroll(); updMini(); H.apply.forEach(f => f()); }
 
-  // ---- the lane headers stay in view (owner, 18 Nov 2026: "hard code the headers in the swim lane diagram so that when I scroll, I can see
-  // the headers wherever I go"). The bars of every lane (INTERNAL or EXTERNAL, the department, the role) are copied, bars only, into a strip
+  // ---- the lane headers stay in view, so the reader always knows whose lane a box is in. The bars of every lane (INTERNAL or EXTERNAL, the department, the role) are copied, bars only, into a strip
   // above the picture. The strip shows when the real bars have moved off the top; it follows the picture sideways and in size. It is not
   // shown during a walk through or a hand-off (those move the picture themselves), when the bars would take over 40% of the window's
   // height (zoomed far in), or when the page's end has gone past the top.
   const stick = $('#stick'), stickIn = $('#stickIn');
-  // The strip is ONE thin tier now (proposal, 19 Nov 2026): the lane titles (the roles) only, 24 px high with 12 px text at any zoom. It was a copy
-  // of the three tiers of bars (INTERNAL or EXTERNAL, the department, the role) and grew with the zoom: 22 px at "Fit width", 52 px at 85%,
-  // 80 px at 130%. The colour of each lane already says the department. It shows once the lane titles of the drawing itself have gone off the
-  // top; it follows the picture sideways and in size; each title slides to stay in view. Pressing a title opens the lane card.
+  // The strip is ONE thin tier now: the lane titles (the roles) only, 24 px high with 12 px text at any zoom. It was a copy of the three tiers of
+  // bars (INTERNAL or EXTERNAL, the department, the role) and grew with the zoom: 22 px at "Fit width", 52 px at 85%, 80 px at 130%. The colour of
+  // each lane already says the department. It shows once the lane titles of the drawing itself have gone off the top; it follows the picture
+  // sideways and in size; each title slides to stay in view. Pressing a title opens the lane card.
   const STRIP_H = 24;
   let stk = null; // { y0, y1, ylow0, lanes: [{ el, t, x0, x1 }] }: the lane bars' top and bottom in drawing units, and the strip's lanes
   function buildStick() {
@@ -758,7 +753,7 @@
     });
   }
   function placePills() { const k = Math.min(10, Math.max(0.3, 1 / T.s)); wPills.forEach(q => q.g.setAttribute('transform', `translate(${q.x},${q.y}) scale(${k})`)); } // (the floor was 0.7: zoomed in past 1.4 times, the tag grew with the picture)
-  function fit() { // the picture as wide as the window (the "Whole page" button and its fit were taken out at the owner's word, 18 Nov 2026)
+  function fit() { // the picture as wide as the window (there is no "Whole page" fit)
     if (wAnim) wFinish(); // a move of the walk through is finished at once when the reader takes over
     const w = vp.clientWidth;
     T.s = Math.min(1.2, (w - 40) / natW);
@@ -774,7 +769,7 @@
   $('#zOut').addEventListener('click', () => { takeOver(); zoomAt(0.8, vp.clientWidth / 2, vp.clientHeight / 2); });
   $('#zFit').addEventListener('click', () => { takeOver(); fit(); });
 
-  // ---- the side scroll bar (owner, 18 Nov 2026: "add a scroll at the side so users know that they're scrolling up or down").
+  // ---- the side scroll bar.
   // The picture is moved with a transform, so the window has no scroll bar of its own: this one is drawn from T and moves T when it is
   // dragged. Its thumb shows where the window is on the page (top to bottom) and how much of the page it holds. The range is the page's
   // height at this zoom, plus SCR_M pixels of room above and below (fit() leaves 20 above). Hidden when the whole page fits.
@@ -820,7 +815,7 @@
     else { const k = e.deltaMode === 1 ? 30 : 1; T.x -= (e.shiftKey ? e.deltaY : e.deltaX) * k; T.y -= (e.shiftKey ? 0 : e.deltaY) * k; apply(); }
   }, { passive: false });
 
-  // ---- preload (19 Nov 2026): once a page is on screen, the pages joined to it by a connector are fetched in idle time, one at a time, so that a
+  // ---- preload: once a page is on screen, the pages joined to it by a connector are fetched in idle time, one at a time, so that a
   // hand-off finds the next picture already here and does not show an empty window while it loads. Nothing is fetched on a "save data" connection.
   let preRun = 0;
   function preloadLinked(id) {
@@ -832,11 +827,10 @@
     idle(next);
   }
 
-  // ---- the overview (19 Nov 2026): the page in miniature at the bottom right of the drawing window, with a thin frame for the part in view. Pressing or
-  // dragging on it moves the view. It shows only while the page is bigger than the window at this zoom, never during a walk through or a hand-off, and its
-  // icon button hides it (one small button in the same corner brings it back; the choice is kept in this browser). The overview is a plan drawn from the
-  // page's own data: its lanes as bands and its boxes as small solid marks, each at least 3 px. (Owner, 19 Nov 2026: "it sometimes turns all white so I can't
-  // see it when I'm on light mode". It used to be the page's picture shrunk to 150 by 200: the thin lines of a tall page disappeared, and the box came out empty.)
+  // ---- the overview: the page in miniature at the bottom right of the drawing window, with a thin frame for the part in view. Pressing or
+  // dragging on it moves the view. It shows only while the page is bigger than the window at this zoom, never during a walk through or a hand-off, and its icon
+  // button hides it (one small button in the same corner brings it back; the choice is kept in this browser). The overview is a plan drawn from the page's own
+  // data: its lanes as bands and its boxes as small solid marks, each at least 3 px.
   const mini = $('#mini'), miniMap = $('#miniMap'), miniFrame = $('#miniFrame'), miniShow = $('#miniShow');
   const MINI_W = 150, MINI_H = 200;
   let miniOn = true; try { miniOn = localStorage.getItem('ape-mini') !== 'off'; } catch (e) { /* a private window: the choice lasts until the page is closed */ }
@@ -926,8 +920,8 @@
   }
   vp.addEventListener('pointerup', endPtr); vp.addEventListener('pointercancel', endPtr);
   vp.addEventListener('pointerleave', () => hover(null));
-  // Dragging moves the drawing, so the browser must not also start selecting its text (owner, 20 Nov 2026: "when I drag across the drawings, it gets
-  // highlighted automatically"). The style sheet says the same with user-select; this covers a browser that ignores it.
+  // Dragging moves the drawing, so the browser must not also start selecting its text. The style sheet says the same with user-select; this covers a
+  // browser that ignores it.
   vp.addEventListener('selectstart', e => { const n = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement); if (!(n && n.closest && n.closest('input, textarea'))) e.preventDefault(); });
 
   function hit(target) {
@@ -998,9 +992,9 @@
     if (curPage) renderDraw();
     updHere();
   }
-  // The panel beside a drawing is shown only while a box (or a lane) is chosen; with nothing chosen the drawing has the whole width
-  // (owner, 18 Nov 2026: "Hide this right sidebar unless I press on something"). Clicking an empty part of the drawing, or Esc, hides it.
-  // The picture keeps its place when the panel comes in; a chosen box that the panel would cover slides into view.
+  // The panel beside a drawing is shown only while a box (or a lane) is chosen; with nothing chosen the drawing has the whole width.
+  // Clicking an empty part of the drawing, or Esc, hides it. The picture keeps its place when the panel comes in; a chosen box that the
+  // panel would cover slides into view.
   function showPanel(on) {
     const v = $('#view-draw');
     if (v.classList.contains('nopanel') === !on) return;
@@ -1045,7 +1039,7 @@
     const c = clampXY(T.s, T.x, T.y); T.x = c.x; T.y = c.y;
     apply();
   }
-  // A box that is brought to the middle never leaves empty canvas past the page's edge (proposal, 19 Nov 2026: a box near the top or the left of a
+  // A box that is brought to the middle never leaves empty canvas past the page's edge (a box near the top or the left of a
   // page used to sit in the middle of the window with half of it blank). When the page is bigger than the window at this zoom its edge stops
   // CLAMP_M pixels in from the window's edge; when it is smaller it is centred. `bottom` is the lowest line the picture may show (the walk's card
   // covers the foot of the window). Only moves that centre something use it: dragging, the wheel and zooming stay free.
@@ -1056,12 +1050,11 @@
              y: ph + 2 * M <= h ? (h - ph) / 2 : Math.min(M, Math.max(h - ph - M, y)) };
   }
   // ------------------------------------------------------------------ Manager's comments lead to the change
-  // (owner, 19 Nov 2026: "for all the manager's comments ... When I click on it, it can straight away lead me to the change on the workflow")
-  // The page's data (`review`, from extract.py) ties each row of the manager's table to the boxes that carry the same pink number. Pressing a row
-  // (any of its four cells) brings the first of those boxes to the middle, with a pink ring on each of them and a bar at the foot of the
-  // drawing that names the comment and steps from box to box; pressing a pink tag on a box leads back to its row. Nothing happens while a
-  // walk through is on or while the comment board is being used. To take it out: this block, `revPrepare` in openPage, `reviewHit` and
-  // `rvGo` in clickAt, `rvHide` in clearSel, selectCell, openPage and wLayout, the hover lines, #rvBar and the "Manager's comments" rules in style.css.
+  // The page's data (`review`, from extract.py) ties each row of the manager's table to the boxes that carry the same pink number. Pressing a row (any
+  // of its four cells) brings the first of those boxes to the middle, with a pink ring on each of them and a bar at the foot of the drawing that names
+  // the comment and steps from box to box; pressing a pink tag on a box leads back to its row. Nothing happens while a walk through is on or while the
+  // comment board is being used. To take it out: this block, `revPrepare` in openPage, `reviewHit` and `rvGo` in clickAt, `rvHide` in clearSel,
+  // selectCell, openPage and wLayout, the hover lines, #rvBar and the "Manager's comments" rules in style.css.
   const rvBar = $('#rvBar');
   let rv = null; // while a comment's change (or the comment itself) is shown: { n, mode: 'change' | 'comment' | 'none', i, ids }
   function revPrepare(p) {
@@ -1167,10 +1160,8 @@
     return `<li><button class="item" data-go="#draw/${p.id}/${enc(id)}"><span class="l">${extra || ''}${esc(lab)}</span><span class="s">${esc(ln ? ln.title : '')}</span></button></li>`;
   }
 
-  // ---- the panel beside a drawing: only where the page's connectors lead. The comments that used to sit here were taken out
-  // at the owner's word on 18 Nov 2026, and the page's notes cards the same day ("just leave the connect to part"); the notes
-  // stay on the drawing itself.
-  // a connector or a file box keeps one button to go further; any other box shows nothing extra
+  // ---- the panel beside a drawing: only where the page's connectors lead. The page's notes stay on
+  // the drawing itself, not in the panel. A connector or a file box keeps one button to go further; any other box shows nothing extra.
   function selStripHtml(p, id) {
     const it = id ? p.cells[id] : null; if (!it) return '';
     if (it.kind === 'connector') {
@@ -1179,7 +1170,7 @@
       const other = c && c.toPage ? PAGES[c.toPage] : null;
       const link = c ? D.links.find(l => l.out === c.id || l.inn === c.id) : null; // the pair of connectors: both pages, and why they are joined
       const title = link ? 'Connector ' + (it.letter || '') : (c && c.carries) || (partner && partner.carries) || 'Connector ' + (it.letter || '');
-      const go = partner || other ? '' // the one way over is the question "Open in …?" that pressing the connector on the drawing asks; the card has no second "Go to" button (19 Nov 2026)
+      const go = partner || other ? '' // the one way over is the question "Open in …?" that pressing the connector on the drawing asks; the card has no second "Go to" button
         : `<p class="muted small">${c && c.toWf ? 'Not linked: the drawing names the ' + esc(WF[c.toWf].name) + ' but no page in it.' : 'No matching connector found.'}</p>`;
       return `<div class="selcard"><div class="selh">${it.letter ? letterHtml(it.letter) : ''}<span>${esc(title)}</span></div>${link ? handHtml(link, p.id) : ''}${go}</div>`;
     }
@@ -1190,11 +1181,9 @@
     }
     return '';
   }
-  // The panel speaks only about what was pressed (owner, 18 Nov 2026, pressing connector A: "there's two connectors that show up at the right
-  // side ... connectors A and connectors P, when we're not even discussing about connector P ... the logic of the flow of your build is
-  // not good enough"). A connector: its own card, nothing else. A file box: its own card. A step or decision: only the connector(s) it is
-  // drawn straight into or out of; a step with none opens no panel (the box is ringed and the drawing keeps the whole width).
-  // The list of every connector on the page is gone: the page tabs below the drawing already tint the pages that are joined.
+  // The panel speaks only about what was pressed. A connector: its own card, nothing else. A file box: its own card. A step or decision: only
+  // the connector(s) it is drawn straight into or out of; a step with none opens no panel (the box is ringed and the drawing keeps the whole
+  // width). The list of every connector on the page is gone: the page tabs below the drawing already tint the pages that are joined.
   function connectorsNear(p, id) {
     const out = [];
     p.connectors.forEach(c => {
@@ -1282,7 +1271,7 @@
     return s;
   }
   // A plain link to an Excel file makes SharePoint try to download it, and files that are view-only end on
-  // "Access denied". "?web=1" opens the file in the browser instead (checked 17 Nov 2026 on 20 such files).
+  // "Access denied". "?web=1" opens the file in the browser instead (checked on 20 such files).
   const spOpen = u => /\.(xlsx|xlsm|xls)$/i.test(u) ? u + '?web=1' : u;
   function registerHtml(e) {
     if (!e) return '';
@@ -1318,8 +1307,7 @@
   function resCardHtml(r, ctx) { // ctx 'map': the card sits beside the map, where "Show on the map" would do nothing, so it has no such button
     if (r.kind === 'register') return `<p class="kicker">Not in any drawing</p><h2>${esc(r.name)}</h2>${registerHtml(r.register)}`;
     // The page is named with its tag (AUD 1, AUD 2, CS A), so that "A. Onboarding" in one workflow and "A. Attestation" in another cannot be mixed up, and the
-    // press opens the page at this file's box, with the steps that use it lit (owner, 18 Nov 2026: "of every click, is the flow clear?"; the
-    // chip used to open the whole page and leave the reader to find the file among 100 boxes). Was: the page name only, the page opened at its start.
+    // press opens the page at this file's box, with the steps that use it lit. Was: the page name only, the page opened at its start.
     const chip = pid => {
       const sy = (r.symbols || []).find(s => s.page === pid && PAGES[pid].cells[s.cell]);
       return `<button class="chip" data-go="#draw/${pid}${sy ? '/' + enc(sy.cell) : ''}" title="${sy ? 'Open this page at the ' + esc(r.name) : 'Open this page'}"><i class="wfdot wf-${esc(PAGES[pid].wf)}"></i>${esc(pageTag(PAGES[pid]))} · ${esc(pageShort(PAGES[pid]))}</button>`;
@@ -1395,9 +1383,8 @@
   function pick(x) { closeResults(); q.blur(); go(x.go); }
 
   // ------------------------------------------------------------------ walk through
-  // Goes through a drawing one step at a time. The picture glides to each step and a dot runs along the arrow;
-  // a card at the bottom says what happens and offers Next and Back; at a decision every answer is on the picture and named on the card,
-  // and one Next goes on (owner, 18 Nov 2026: no walking the answers one by one).
+  // Goes through a drawing one step at a time. The picture glides to each step and a dot runs along the arrow; a card at the bottom says
+  // what happens and offers Next and Back; at a decision every answer is on the picture and named on the card, and one Next goes on.
   // flow.js plans the route: the main path first, the other paths afterwards.
   const FG = window.FlowGraph;
   const REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1459,9 +1446,8 @@
     return anchorFix({ s: s, x: ax - cx * s, y: ay - cy * s, cx: cx, cy: cy, ax: ax, ay: ay }, S.y + S.h + 14); // (the card covers the foot of the window: the page's end may come up to just above it)
   }
   // what the picture shows at the step the walk is on: the step and the next ones. At a split, every road as far as the shape where they
-  // meet again, however far that makes the picture zoom out (owner, 18 Nov 2026: "you need to zoom out a little bit for all the paths to be
-  // seen, but I want them to be seen"). At a decision with just one new road, every answer's step, so that the ways on are in view
-  // together (an answer that leads back to a step already seen only if it fits).
+  // meet again, however far that makes the picture zoom out. At a decision with just one new road, every answer's step, so that the ways on
+  // are in view together (an answer that leads back to a step already seen only if it fits).
   function wView(g, st) {
     const ch = FG.choices(g, st), fk = ch.fork, dec = g.nodes[st.cur].kind === 'decision' && ch.outs.length > 1;
     // the other ways into this step (the walk did not come by them) are lit too, and are in the picture when they fit at a size that can be read
@@ -1533,12 +1519,10 @@
     ch.outs.forEach(o => { lit(o.to); litE(o.edge.id); });
     if (fk) { fk.nodes.forEach(lit); if (fk.join) lit(fk.join); fk.edges.forEach(a => litE(a.id)); }
     st.hist.forEach(m => { if (m.edge) litE(m.edge.id); (m.edges || []).forEach(a => litE(a.id)); });
-    // every way into this step, also the ones the walk did not come by: the shape each arrow starts from, and the arrow (owner, 18 Nov 2026,
-    // at "Collection PIC sends a final reminder letter" with connector M above it: "why is the connector blurred ... it has two paths leading up to it")
+    // every way into this step, also the ones the walk did not come by: the shape each arrow starts from, and the arrow
     (g.inn[st.cur] || []).forEach(a => { lit(a.from); litE(a.id); });
-    // the files and systems of every step that is lit, with the dashed arrows to them: also the steps the answers lead to (owner, 20 Nov 2026,
-    // at "Audit Team records the reason for the late start in the audit control log": "why isnt it highlighting the updating to the control
-    // log part as well?"). Was: only the files of the step the walk stands on. A dashed arrow between two steps lights no step.
+    // the files and systems of every step that is lit, with the dashed arrows to them: also the steps the answers lead to. Was: only the files
+    // of the step the walk stands on. A dashed arrow between two steps lights no step.
     const shown = new Set(Object.keys(st.visited).concat([st.cur], ch.outs.map(o => o.to), (g.inn[st.cur] || []).map(a => a.from), fk ? fk.nodes.concat(fk.join ? [fk.join] : []) : []));
     shown.forEach(id => related(p, id).forEach(x => { if (!g.nodes[x]) lit(x); }));
     p.edges.forEach(e => { if (e.dashed && (shown.has(e.s) || shown.has(e.t)) && !(g.nodes[e.s] && g.nodes[e.t])) litE(e.id); });
@@ -1594,9 +1578,8 @@
     placePills();
   }
   const wTone = lab => (/^yes\b/i.test(lab) ? 'yes' : /^no\b/i.test(lab) ? 'no' : 'n'); // green for YES, red for NO, purple for any other answer
-  // An answer on the picture is a small tag (owner, 19 Nov 2026, at "Other sources" and "Via the Audit Team": "it's too big ... you can just
-  // put a small box in it ... it's not in full text"): 10.5 px letters in a box 17 px high, which keeps about that size on screen at any zoom
-  // (placePills), with the whole answer in it. Was: 13.5 px letters in a box 26 px high, an answer cut after 15 letters ("Via the Audit T…").
+  // An answer on the picture is a small tag: 10.5 px letters in a box 17 px high, which keeps about that size on screen at any zoom
+  // (placePills), with the whole answer in it. Was: 13.5 px letters in a box 26 px high, an answer cut after 15 letters.
   const PILL_H = 17, PILL_GAP = 3;
   function wPillAdd(gp, txt, mode) { // mode: 'below' or 'above' the ring round a step, or 'mid' (a label on an arrow, centred on its point)
     const cy = mode === 'mid' ? 0 : mode === 'below' ? PILL_GAP + PILL_H / 2 : -(PILL_GAP + PILL_H / 2);
@@ -1644,11 +1627,10 @@
     return short(n.text, 170); // (was 80, which cut a third of the boxes in the middle of a sentence; 170 keeps 97 of 100 whole, and a row wraps)
   }
   // The other ways into a step that the reader has NOT seen and that are not in the picture the card is about to show: they are lit on the
-  // drawing, but a long way off, so the card names them and a press goes there (owner, 18 Nov 2026: "Yes, add the line"; then, with her
-  // screenshot of a page: "Also reached from, out of view ... that's so unclear"). A box that has been seen is never "another" way in: it is the
-  // box the walk came from, or the end of a road of a split that was just shown. Found the same day: a split's move records no arrow, so the
-  // box before it was offered as "also reached from" on 10 of the first 43 cards of the walk (the first two pages), and never a box the reader had
-  // not seen. This is the same test as `wView`, which only adds unseen boxes to the picture. No step twice.
+  // drawing, but a long way off, so the card names them and a press goes there. A box that has been seen is never "another" way in: it is the box
+  // the walk came from, or the end of a road of a split that was just shown. Also: a split's move records no arrow, so the box
+  // before it was offered as "also reached from" on 10 of the first 43 cards of the walk (the first two pages), and never a box the reader had not
+  // seen. This is the same test as `wView`, which only adds unseen boxes to the picture. No step twice.
   function wFarWays(g, st) {
     const t = wView(g, st); if (!t) return [];
     const S = wSafe(), seen = {}, out = [];
@@ -1702,8 +1684,7 @@
     }
     if (ch.end || ch.loop) {
       const pc = c && c.dir === 'out' && c.partner ? CONN[c.partner] : null;
-      // an end says what it is, and how many other roads are left, so that "Other paths (4)" is no riddle (owner, 18 Nov 2026: "of every click, is
-      // the flow clear?")
+      // an end says what it is, and how many other roads are left, so that "Other paths (4)" is no riddle
       const rest = others ? ' ' + others + (others === 1 ? ' other path is' : ' other paths are') + ' still to walk.' : '';
       if (ch.loop) sub += `<p class="wsub">This path leads back to a step you have already seen.${rest}</p>`;
       else if (it.kind === 'terminal') sub += `<p class="wsub">This path ends here.${rest}</p>`;
@@ -1721,23 +1702,20 @@
       act = back + tip + `<button class="wbtn pri wgo" data-w="take" data-i="${ch.outs[0].i}">Next ${ar}</button>`;
     } else if (ch.fork) { // a split: all the roads are on the picture, the card names them, and Next goes to where they meet
       const fk = ch.fork;
-      // (owner, 18 Nov 2026: "you already show all the paths ... just go to the next process box that's involved")
-      // No line explains the split or where Next goes (owner, 20 Nov 2026: "remove the explanation part in the boxes of the walkthrough").
-      // Was: "Both answers are shown on the drawing. Next goes to where they meet: ..." / "This step starts 3 things at once, ...".
-      // Each row is a button: a press takes that road and the picture zooms into its box (owner, 20 Nov 2026: "make the options in the
-      // walkthrough selectable so that when i press one, it zooms into the process itself"); the roads not taken stay under "Other paths".
+      // No line explains the split or where Next goes. Was: "Both answers are shown on the drawing. Next goes to where they meet: ..." /
+      // "This step starts 3 things at once, ...". Each row is a button: a press takes that road and the picture zooms into its box; the
+      // roads not taken stay under "Other paths".
       const order = fk.branches.map((br, n) => ({ br: br, n: n })).sort((p, q) => (FG.rankOfLabel(p.br.label) - FG.rankOfLabel(q.br.label)) || (p.n - q.n)); // YES first, NO last
       const tones = wForkTones(fk.branches);
       const rows = order.map(o => `<button type="button" class="wpath pick" data-w="take" data-i="${o.br.i}" data-pv="${o.br.i}" title="Go to this box"><b class="${tones[o.n]}">${esc(o.br.label || String(o.n + 1))}</b><span>${esc(wPrev(g, o.br.to))}${o.br.edge.dashed ? ' (return path)' : ''}</span></button>`).join('');
       act = `<div class="wans info">${rows}</div><div class="wrow">${back}${tip}<button class="wbtn pri wgo" data-w="all">Next ${ar}</button></div>`;
     } else { // every way on is on the picture already, and only one leads somewhere new: the card names them and Next follows that one
       const dec = it.kind === 'decision', pri = ch.outs.find(o => o.primary) || ch.outs[0];
-      // (no "Next follows YES." line, and each row is a button that goes to its box: owner, 20 Nov 2026, as above)
       const rows = ch.outs.slice().sort((p, q) => (FG.rankOfLabel(p.label) - FG.rankOfLabel(q.label)) || (p.i - q.i)).map((o, n) => `<button type="button" class="wpath pick" data-w="take" data-i="${o.i}" data-pv="${o.i}" title="Go to this box"><b${dec ? ' class="' + wTone(o.label) + '"' : ''}>${esc(o.label || String(n + 1))}</b><span>${esc(wPrev(g, o.to))}${o.dashed ? ' (return path)' : o.seen ? ' (seen already)' : ''}</span></button>`).join('');
       act = `<div class="wans info">${rows}</div><div class="wrow">${back}${tip}<button class="wbtn pri wgo" data-w="take" data-i="${pri.i}">Next ${ar}</button></div>`;
     }
-    // another box that leads into this one and that the reader has not seen, off the screen (owner, 18 Nov 2026: "Also reached from, out of view
-    // ... That's so unclear ... use clear indications"): a plain sentence, then the box's own words, with "Go to" so that the press is no surprise
+    // another box that leads into this one and that the reader has not seen, off the screen: a plain sentence, then the box's own words, with "Go
+    // to" so that the press is no surprise
     const far = wFarWays(g, st);
     const also = far.length ? `<div class="walso"><span class="wal">${far.length === 1 ? 'Another box also leads into this one, but it is off the screen:' : far.length + ' other boxes also lead into this one, but they are off the screen:'}</span>${far.slice(0, 3).map(a => `<button class="wchip" type="button" data-w="way" data-id="${esc(a.from)}" title="Go to this box: ${esc(mainSentence(g.nodes[a.from].text))}"><b>Go to</b><span>${esc(wPrev(g, a.from))}</span></button>`).join('')}${far.length > 3 ? `<span class="wmore">and ${far.length - 3} more (on the drawing, lit)</span>` : ''}</div>` : '';
     wbar.innerHTML = `<div class="wprog"><i style="width:${Math.min(100, Math.round(seen / total * 100))}%"></i></div>
@@ -1804,8 +1782,7 @@
     wShow({ intro: true });
   }
   // A walk left part way is kept: closing the comment board after the Comments button, or pressing Walk through again on the same page,
-  // goes on from the step it had reached, with its Back and its other paths as they were (owner, 20 Nov 2026: "when i want to enter a
-  // comment and exit mid-walkthrough, it redirects me to the beginning of the walkthrough"). Was: Walk through always started again at the
+  // goes on from the step it had reached, with its Back and its other paths as they were. Was: Walk through always started again at the
   // page's first step. A walk started from an address, or by "Start again", is a new one; a finished walk ("Back to the map") is not kept.
   let wSaved = null;
   function wStop(select, keep) { // select: stay on the step the walk reached, with the usual panel beside the drawing
@@ -1816,8 +1793,7 @@
     if (select && st) go('#draw/' + pid + '/' + enc(st.cur));
   }
   // Before the walk leaves a page, the next page's picture has to be loadable. If it is not (the site is being rebuilt and its page files are
-  // missing for a minute, or the connection is down) the walk stays where it is and the card says so, instead of ending the walk (found on
-  // 18 Nov 2026 while replaying the whole walk during another session's rebuild, after the owner's "it goes back to step 1").
+  // missing for a minute, or the connection is down) the walk stays where it is and the card says so, instead of ending the walk.
   async function wReach(pid) {
     try { await fetchPage(pid); return true; }
     catch (e) {
@@ -1950,11 +1926,10 @@
   });
 
   // ------------------------------------------------------------------ walk from here
-  // Any step, decision, start or end that is pressed on a drawing can start the walk through on itself (owner, 20 Nov 2026: "add an option
-  // to start the walkthrough from where I am (it can be any process box that I press and i can continue the walkthrough from that specific
-  // step"). A small button sits just above the pressed box and follows it when the picture moves; a press starts the walk on that box (or,
-  // when it is the box where a walk was left part way, goes on with that walk). Not shown during a walk, a hand-off or comment mode, nor for
-  // a file, a system or a note (they are not steps of the walk).
+  // Any step, decision, start or end that is pressed on a drawing can start the walk through on itself. A small button sits just above the
+  // pressed box and follows it when the picture moves; a press starts the walk on that box (or, when it is the box where a walk was left
+  // part way, goes on with that walk). Not shown during a walk, a hand-off or comment mode, nor for a file, a system or a note (they are not
+  // steps of the walk).
   const wHere = document.createElement('button');
   wHere.type = 'button'; wHere.className = 'walkhere'; wHere.hidden = true;
   wHere.innerHTML = '<span class="ar">▶</span>Walk from here';
@@ -1993,9 +1968,9 @@
 
   // ------------------------------------------------------------------ hand-off between pages
   // Pressing a connector on a drawing takes the reader over it to the matching connector on the other page. The picture shows the
-  // three things the owner asked for (18 Nov 2026): where the connector is (it lights up, a label names the page it leads to), the way
-  // over (the picture dives into the connector and the page tabs below pick out the next page) and where it lands (the matching
-  // connector lights up on the next page, a label names the page you came from).
+  // three things it needs: where the connector is (it lights up, a label names the page it leads to), the way over (the picture dives
+  // into the connector and the page tabs below pick out the next page) and where it lands (the matching connector lights up on the
+  // next page, a label names the page you came from).
   const hoChip = $('#hoChip');
   let hoBusy = false, hoSkip = false, hoRun = 0, hoTimer = 0, hoTimer2 = 0;
   const pgFull = (p, other) => (other && other.wf === p.wf ? '' : WF[p.wf].name + ' · ') + p.name;
@@ -2047,9 +2022,8 @@
     return walk ? v : anchorFix(v); // (a walk frames its own steps; a connector near the page's edge is not left in the middle of blank canvas)
   }
 
-  // The question before a hand-off (owner, 18 Nov 2026: "instead of automatically moving to the next connector, please have a popout
-  // 'open in xxx?' instead of automatic"): pressing a connector in a drawing lights it, brings it to the middle and asks; the pages
-  // change only when the reader answers Open. (The "Go to" button in the side panel and "Continue to" in a walk are answers already.)
+  // The question before a hand-off: pressing a connector in a drawing lights it, brings it to the middle and asks; the pages change
+  // only when the reader answers Open. (The "Go to" button in the side panel and "Continue to" in a walk are answers already.)
   const hoAskEl = $('#hoAsk');
   let hoAsking = null, hoAskRun = 0;
   function hoClose() { hoAskRun++; if (!hoAsking && hoAskEl.hidden) return; hoAsking = null; hoAskEl.hidden = true; hoAskEl.innerHTML = ''; }

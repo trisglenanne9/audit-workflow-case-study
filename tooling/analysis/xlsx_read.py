@@ -1,5 +1,5 @@
 """Read an .xlsx/.xlsm with the standard library only: sheet names, the heading row of a sheet, and cell values.
-Used for the data walk of 19 Nov 2026 (headings and counts only; no client names are written out)."""
+Used for the data walk (headings and counts only; no client names are written out)."""
 import re, zipfile, html
 
 NS = {"r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}

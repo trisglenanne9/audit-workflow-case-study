@@ -1,14 +1,13 @@
 /* =====================================================================
-   updated.js: the "Updated" line in the header (owner, 18 Nov 2026, from her mockup: "good ... go ahead and build").
+   updated.js: the "Updated" line in the header.
    A pill at the right of the header says when the site was built. Pressed, it says which drawings it was built from and when each was
    saved. It turns amber when a drawing was saved after the build, or when a newer build is ready than the one this page loaded.
-   The owner asked for nothing more in it: no coverage line and no list of what changed ("no need to show the above").
+   It shows nothing more: no coverage line and no list of what changed.
 
    Where the knowledge comes from: data.js says when the build began (DATA.build.started) and when each drawing was saved (ts). The
-   file status.js, written by auto_update.py every 10 minutes on the owner's computer, says when each drawing was last saved and which
+   file status.js, written by auto_update.py every 10 minutes on the computer that holds the drawings, says when each drawing was last saved and which
    build is on disk (build.py refreshes it too when a build ends, whoever ran it). A hosted copy has no status.js, so there the pill only
-   says when the site was built. The page asks for status.js
-   every minute, only when it is opened from a file or from localhost.
+   says when the site was built. The page asks for status.js every minute, only when it is opened from a file or from localhost.
    ===================================================================== */
 (function () {
   'use strict';
@@ -46,8 +45,8 @@
   var S = null; // window.STATUS, once status.js has been read
 
   // The build that status.js names is LATER than the one this page loaded. status.js can also be the older one (a build that nothing refreshed
-  // it after), and a page that has just loaded the newest build must not then ask for a reload that changes nothing (owner, 18 Nov 2026:
-  // "I clicked Newer update ready ... when I reload it, it doesn't change"). Build marks are 14 digits, YYYYMMDDHHMMSS: the larger is later.
+  // it after), and a page that has just loaded the newest build must not then ask for a reload that changes nothing. Build marks are 14
+  // digits, YYYYMMDDHHMMSS: the larger is later.
   function newerBuild() {
     var a = S && S.build ? Number(S.build) : 0, b = B.v ? Number(B.v) : 0;
     return a > 0 && b > 0 && a > b;
