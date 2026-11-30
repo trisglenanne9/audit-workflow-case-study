@@ -559,7 +559,7 @@ button.wpath:active { transform: translateY(1px); }
 }
 @media (max-width: 720px) {
   body.walking .search { display: none; }
-  #view-draw.walking .canvaswrap { height: calc(100vh - 118px); height: calc(100dvh - 118px); }
+  #view-draw.walking .canvaswrap { height: calc(100vh - var(--hdr, 118px)); height: calc(100dvh - var(--hdr, 118px)); } /* --hdr: the header's height, set by app.js */
   .walkbar { bottom: 8px; width: calc(100% - 16px); max-height: 66%; border-radius: 16px; }
   .wbody { padding: 10px 14px 0; }
   .wk { margin-bottom: 5px; }

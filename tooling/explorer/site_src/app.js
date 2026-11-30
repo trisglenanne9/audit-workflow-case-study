@@ -59,6 +59,18 @@
   function deptDot(d) { return `<span class="dot" style="background:${DEPT_COLOR[d] || '#cfd5dc'}"></span>`; }
   function wfKick(wf, tail) { return `<p class="kicker"><i class="wfdot wf-${esc(wf)}"></i>${esc(WF[wf].name)}${tail ? ' · ' + tail : ''}</p>`; }
 
+  // ------------------------------------------------------------------ header height
+  // On a phone the header wraps onto several rows, and how many depends on the screen and on the view (the search box is hidden
+  // during a walk through). The walk through sizes the drawing to the screen less this height (--hdr in style.css), so that the
+  // walk card's Back and Next buttons stay on screen. Was: a fixed 118 px, while the header is about 160 px, so the card ran
+  // 40 px past the bottom of the screen.
+  (function () {
+    const top = $('.top'); if (!top) return;
+    const set = () => document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px');
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(top); else window.addEventListener('resize', set);
+  })();
+
   // ------------------------------------------------------------------ light or dark
   // Follows the computer's setting until the button is used; then the choice is remembered in this browser.
   (function () {
