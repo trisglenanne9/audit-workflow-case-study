@@ -45,7 +45,7 @@ One box per workflow page, in the order the work flows, with one column per work
 
 ## Drawings
 
-![A drawing with a step selected](images/04-drawing-step.png)
+<img src="images/04-drawing-step.png" alt="A drawing with a step selected" width="607">
 
 The swimlane drawing itself, exported from draw.io, with every box clickable.
 
@@ -56,7 +56,7 @@ The swimlane drawing itself, exported from draw.io, with every box clickable.
 
 ## Walk through
 
-![The walk-through card](images/05-walk-through.png)
+<img src="images/05-walk-through.png" alt="The walk-through card" width="730">
 
 The walk-through shows one box at a time and moves the drawing for you, so there's no scrolling or zooming.
 
@@ -75,7 +75,7 @@ A list of everything the drawings say a step uses, in four groups: **Excel files
 
 Pick one to see every page and role that uses it, and whether that role reads it or records into it.
 
-![One file](images/07-one-file.png)
+<img src="images/07-one-file.png" alt="One file" width="340">
 
 **Show on the map** lights up those pages on the big picture, so a file shared across teams stands out.
 
@@ -83,13 +83,13 @@ Pick one to see every page and role that uses it, and whether that role reads it
 
 ## Search
 
-![Search](images/09-search.png)
+<img src="images/09-search.png" alt="Search" width="444">
 
 Type in the search box to find pages, hand-offs, files, systems and steps. Each step result names its workflow, page and role. Press Esc to close the results.
 
 ## On a phone
 
-<img src="images/11-phone.png" alt="The explorer on a phone" width="240">
+<img src="images/11-phone.png" alt="The explorer on a phone" width="320">
 
 The same explorer, laid out for a small screen. The view buttons move under the title, and the drawing fits the width of the screen.
 

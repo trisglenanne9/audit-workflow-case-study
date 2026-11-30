@@ -96,44 +96,48 @@ A 16-page PDF of swimlanes is hard to use, so a Python build turns the draw.io d
 
 ### See the whole job
 
-<table>
-<tr>
-<td colspan="2"><b>Big picture</b>: every workflow page on one map, joined by the lettered hand-offs drawn on the swimlanes<br><img src="docs/images/01-big-picture.png" alt="Big picture"></td>
-</tr>
-<tr>
-<td width="50%"><b>Pick a page</b>: its steps and decisions, and the pages it comes from and goes to<br><img src="docs/images/02-page-selected.png" alt="A page selected on the big picture"></td>
-<td width="50%"><b>Pick a hand-off</b>: what passes between two teams, and where to go next<br><img src="docs/images/03-hand-off.png" alt="A hand-off selected on the big picture"></td>
-</tr>
-</table>
+**Big picture**: every workflow page on one map, joined by the lettered hand-offs drawn on the swimlanes
+
+<img src="docs/images/01-big-picture.png" alt="Big picture" width="860">
+
+**Pick a page**: its steps and decisions, and the pages it comes from and goes to
+
+<img src="docs/images/02-page-selected.png" alt="A page selected on the big picture" width="860">
+
+**Pick a hand-off**: what passes between two teams, and where to go next
+
+<img src="docs/images/03-hand-off.png" alt="A hand-off selected on the big picture" width="860">
 
 ### Follow a job, step by step
 
-<table>
-<tr>
-<td width="50%"><b>Click any step</b>: the drawing with the real symbols: Excel files in the multi-document shape, systems as logo cylinders<br><img src="docs/images/04-drawing-step.png" alt="A step selected on a drawing"></td>
-<td width="50%"><b>Walk through</b>: one box at a time, page after page, with no scrolling or zooming<br><img src="docs/images/05-walk-through.png" alt="The walk-through card"></td>
-</tr>
-</table>
+**Click any step**: the drawing with the real symbols: Excel files in the multi-document shape, systems as logo cylinders
+
+<img src="docs/images/04-drawing-step.png" alt="A step selected on a drawing" width="607">
+
+**Walk through**: one box at a time, page after page, with no scrolling or zooming
+
+<img src="docs/images/05-walk-through.png" alt="The walk-through card" width="730">
 
 ### Find every file and system
 
-<table>
-<tr>
-<td width="50%"><b>Files and systems</b>: every Excel file, document, system and chat the drawings mention<br><img src="docs/images/06-files-and-systems.png" alt="Files and systems list"></td>
-<td width="50%"><b>One file</b>: every page and every role that uses it<br><img src="docs/images/07-one-file.png" alt="One file and where it is used"></td>
-</tr>
-<tr>
-<td width="50%"><b>Show it on the map</b>: the pages that use the job log, lit up across both workflows<br><img src="docs/images/08-where-a-file-is-used.png" alt="Where a file is used, on the big picture"></td>
-<td width="50%"><b>Search</b>: pages, hand-offs, files and steps from one box<br><img src="docs/images/09-search.png" alt="Search results"></td>
-</tr>
-</table>
+**Files and systems**: every Excel file, document, system and chat the drawings mention
+
+<img src="docs/images/06-files-and-systems.png" alt="Files and systems list" width="840">
+
+**Show it on the map**: the pages that use the job log, lit up across both workflows
+
+<img src="docs/images/08-where-a-file-is-used.png" alt="Where a file is used, on the big picture" width="860">
+
+**Search**: pages, hand-offs, files and steps from one box
+
+<img src="docs/images/09-search.png" alt="Search results" width="444">
 
 ### On a phone
 
 <table>
 <tr>
-<td width="30%" align="center"><img src="docs/images/11-phone.png" alt="The explorer on a phone" width="240"></td>
-<td>The same explorer, laid out for a small screen, so a manager can check a step away from their desk.</td>
+<td width="40%" align="center"><img src="docs/images/11-phone.png" alt="The explorer on a phone" width="320"></td>
+<td>The same explorer, laid out for a small screen, here in the middle of a walk-through, so a manager can check a step away from their desk.</td>
 </tr>
 </table>
 
