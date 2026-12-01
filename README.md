@@ -6,8 +6,6 @@ An audit department knew its jobs ran late, but nobody could say why. Each of it
 
 [![Watch the 1:30 walkthrough](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
 
-https://github.com/user-attachments/assets/6faeedaf-4dda-412a-98d5-36445c40257f
-
 🎬 **[Watch the 1:30 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated): the problem, the approach, the finding and the explorer. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
 
 > **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. Figures are rounded medians and counts.
