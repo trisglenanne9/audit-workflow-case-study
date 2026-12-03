@@ -4,9 +4,9 @@ I was asked to record and document the audit department's whole workflow, becaus
 
 **The headline finding:** most of an audit job is spent waiting, on the client or in a queue between teams, not doing audit work.
 
-[![Watch the 1:30 walkthrough](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
+[![Watch the 1:10 walkthrough](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
 
-🎬 **[Watch the 1:30 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated): the problem, the approach, the finding and the explorer. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
+🎬 **[Watch the 1:10 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated): the problem, the approach, the finding and the explorer. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
 
 > **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. The firm's own results stay with the firm: this page shows the method, not its figures.
 
@@ -149,7 +149,7 @@ A 16-page PDF of swimlanes is hard to use, so a Python build turns the draw.io d
 ```
 site/                 The public website
 ├── index.html        The case study page
-├── media/            The 1:30 narrated walkthrough and its cover image
+├── media/            The 1:10 narrated walkthrough and its cover image
 └── demo/             The process explorer, built from a fictional sample firm
 
 tooling/              The code behind the project
