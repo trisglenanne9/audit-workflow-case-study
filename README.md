@@ -1,6 +1,6 @@
 # Mapping an audit practice: where does an audit job's time go?
 
-An audit department knew its jobs ran late, but nobody could say why. Each of its seven teams kept its own logs, and no one had the whole picture of a job from fee proposal to signed report. This project mapped that picture end to end: interviews with every role, a swimlane map across three business units, each pain point tested against the department's own job records, and a solution proposal for Phase 1 of an automation programme.
+I was asked to record and document the audit department's whole workflow, because management could see very little of how a job moved from start to finish. Many audit jobs were running late and taking a lot of time, and management wanted to know where that time was going. I interviewed every role, mapped the work across three business units, and checked each problem staff raised against the department's own job records. The result was a clear map of the process and a proposal for the first phase of automation.
 
 **The headline finding:** most of an audit job is spent waiting, on the client or in a queue between teams, not doing audit work.
 
@@ -25,8 +25,8 @@ An audit department knew its jobs ran late, but nobody could say why. Each of it
 | Business units mapped | 3 |
 | Workflow pages | 16 |
 | Steps · decisions · hand-offs | 394 · 85 · 124 |
-| Pain points logged | 118, each traced to a source |
-| Job records tested against | one full year-end cycle |
+| Problems raised by staff | 118, each traced to who raised it |
+| Job records checked | a full year |
 | Root causes found | 5, behind 9 problems |
 | Proposal | a 6-step order of work for Phase 1 |
 
@@ -36,7 +36,7 @@ An audit department knew its jobs ran late, but nobody could say why. Each of it
 |---|---|---|
 | **Seeing a whole job** | each team saw only its own part, in its own log | one map of 16 pages, joined by lettered hand-offs, that anyone can follow |
 | **Where the process lived** | in people's heads and in separate drawing files | a website: click any step, any file, any hand-off |
-| **Why jobs ran late** | opinions | 118 pain points, each tested against the job logs, fee records and time reports |
+| **Why jobs ran late** | opinions | 118 problems raised by staff, each checked against the department's own records |
 | **Which files and systems a step uses** | unknown until someone asked | one list: every Excel file, system and chat, and every page that uses it |
 | **What to fix first** | a long wish list | 5 root causes and a suggested order of work |
 
@@ -60,12 +60,12 @@ flowchart LR
     MGR["Manager review<br/>comments"]
   end
   subgraph DATA["From the department's records"]
-    JL["Job logs<br/>one year-end cycle"]
+    JL["Job records<br/>a full year"]
     FEE["Fee records"]
     TIME["Time reports"]
   end
   MAP["Swimlane map<br/>16 pages, 394 steps"]
-  PP["118 pain points<br/>each with a source"]
+  PP["118 problems<br/>raised by staff"]
   REC --> MAP
   CHAT --> MAP
   MGR --> MAP
@@ -81,7 +81,7 @@ flowchart LR
 | Recorded interviews and walkthroughs | who does each step, with which file or system, and how long it takes | transcribed by two speech-to-text models; passages where they disagreed were listened to again |
 | Written follow-ups | answers to gaps found while drawing | added to the drawings |
 | Manager review comments | corrections to the drawings | tracked on the drawing with numbered tags, answered row by row |
-| Job logs | dates for every stage of every job in the cycle | median days per stage, share of late jobs |
+| Job records | dates for every stage of every job in the year | median days per stage, share of late jobs |
 | Fee records | when each fee was confirmed | share of jobs started before the fee was agreed |
 | Time reports | hours booked per stage | how much of the job is real audit work |
 
