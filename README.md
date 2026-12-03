@@ -2,13 +2,13 @@
 
 An audit department knew its jobs ran late, but nobody could say why. Each of its seven teams kept its own logs, and no one had the whole picture of a job from fee proposal to signed report. This project mapped that picture end to end: interviews with every role, a swimlane map across three business units, each pain point tested against the department's own job records, and a solution proposal for Phase 1 of an automation programme.
 
-**The headline finding:** fieldwork takes a median of **6 days**. The whole job takes **80**.
+**The headline finding:** most of an audit job is spent waiting, on the client or in a queue between teams, not doing audit work.
 
 [![Watch the 1:30 walkthrough](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
 
 🎬 **[Watch the 1:30 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated): the problem, the approach, the finding and the explorer. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
 
-> **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. Figures are rounded medians and counts.
+> **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. The firm's own results stay with the firm: this page shows the method, not its figures.
 
 | | |
 |---|---|
@@ -26,9 +26,9 @@ An audit department knew its jobs ran late, but nobody could say why. Each of it
 | Workflow pages | 16 |
 | Steps · decisions · hand-offs | 394 · 85 · 124 |
 | Pain points logged | 118, each traced to a source |
-| Job records tested against | about 2,500, one year-end cycle |
+| Job records tested against | one full year-end cycle |
 | Root causes found | 5, behind 9 problems |
-| Proposal | a 7-step order of work for Phase 1 |
+| Proposal | a 6-step order of work for Phase 1 |
 
 ## Before and now
 
@@ -42,7 +42,7 @@ An audit department knew its jobs ran late, but nobody could say why. Each of it
 
 ## The finding
 
-![Fieldwork takes 6 days. The job takes 80. Median calendar days per stage across about 2,500 jobs: the longest waits are on the client and in internal queues, not in audit work.](docs/images/finding-6-vs-80.png)
+![Most of an audit job is waiting, not audit work. Each stage of the job is marked as audit work, an internal queue or waiting on the client.](docs/images/finding.png)
 
 Most of an audit job's time is spent waiting, either on the client or in a queue between teams, not doing audit work.
 
@@ -60,7 +60,7 @@ flowchart LR
     MGR["Manager review<br/>comments"]
   end
   subgraph DATA["From the department's records"]
-    JL["Job logs<br/>about 2,500 jobs"]
+    JL["Job logs<br/>one year-end cycle"]
     FEE["Fee records"]
     TIME["Time reports"]
   end
@@ -81,11 +81,11 @@ flowchart LR
 | Recorded interviews and walkthroughs | who does each step, with which file or system, and how long it takes | transcribed by two speech-to-text models; passages where they disagreed were listened to again |
 | Written follow-ups | answers to gaps found while drawing | added to the drawings |
 | Manager review comments | corrections to the drawings | tracked on the drawing with numbered tags, answered row by row |
-| Job logs | dates for every stage of about 2,500 jobs | median days per stage, share of late jobs |
+| Job logs | dates for every stage of every job in the cycle | median days per stage, share of late jobs |
 | Fee records | when each fee was confirmed | share of jobs started before the fee was agreed |
 | Time reports | hours booked per stage | how much of the job is real audit work |
 
-Only counts and medians left the firm. No client data, recordings or transcripts are in this repository.
+Only counts and medians left the firm, and they are not published here. No client data, recordings or transcripts are in this repository.
 
 ## The process explorer
 

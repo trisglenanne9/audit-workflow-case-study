@@ -139,7 +139,7 @@ footer { padding-block: 1.5rem 3rem; }
 <header>
   <div class="wrap">
     <h1>Mapping an audit practice, end to end, as a team of one</h1>
-    <p class="lede">An audit firm knew its jobs ran late but not why. I interviewed every role, mapped the whole workflow, and tested each problem against 2,500+ job records.</p>
+    <p class="lede">An audit firm knew its jobs ran late but not why. I interviewed every role, mapped the whole workflow, and tested each problem against a full year-end cycle of job records.</p>
     <p class="meta small"><span><b>Role</b> Sole analyst</span><span><b>When</b> Oct – Nov 2026</span><span><b>Tools</b> draw.io · Python · speech-to-text · Claude</span></p>
     <p><a class="btn" href="demo/">Open the demo explorer →</a></p>
     <figure class="video">
@@ -191,25 +191,24 @@ footer { padding-block: 1.5rem 3rem; }
 <section>
   <div class="wrap">
     <div class="col stack">
-      <h2>Fieldwork takes 6 days. The job takes 80.</h2>
-      <p class="small">Median calendar days per stage, about 2,500 jobs in one year-end cycle.</p>
+      <h2>Most of an audit job is waiting, not audit work.</h2>
+      <p class="small">Each stage of the job, measured from the department's own records for one year-end cycle. The figures stay with the firm.</p>
     </div>
-    <div class="tl" role="img" aria-label="Median days per stage of an audit job, from management accounts ready to report circulation, 80 days in total">
+    <div class="tl" role="img" aria-label="The stages of an audit job, from management accounts ready to report circulation, marked by whether the time is audit work, an internal queue or waiting on the client">
       <div class="legend"><span><i style="background:var(--accent)"></i>Audit work</span><span><i style="background:var(--muted);opacity:.55"></i>Internal queue</span><span><i style="background:var(--wait)"></i>Waiting on client</span></div>
-      <div class="tl-row"><span class="lab">Accounts ready → job start</span><div><div class="bar int" style="width:calc(13/15*100%)"></div></div><span class="d">13 d</span></div>
-      <div class="tl-row"><span class="lab">Job start → fieldwork done</span><div><div class="bar work" style="width:calc(6/15*100%)"></div></div><span class="d">6 d</span></div>
-      <div class="tl-row"><span class="lab">Fieldwork done → 1st review</span><div><div class="bar int" style="width:calc(8/15*100%)"></div></div><span class="d">8 d</span></div>
-      <div class="tl-row"><span class="lab">1st review → points cleared</span><div><div class="bar work" style="width:calc(7/15*100%)"></div></div><span class="d">7 d</span></div>
-      <div class="tl-row"><span class="lab">Draft sent → client approves</span><div><div class="bar wait" style="width:calc(14/15*100%)"></div></div><span class="d">14 d</span></div>
-      <div class="tl-row"><span class="lab">Signing pages out → back</span><div><div class="bar wait" style="width:calc(15/15*100%)"></div></div><span class="d">15 d</span></div>
-      <div class="tl-row"><span class="lab">Partner signs → report circulated</span><div><div class="bar int" style="width:calc(6/15*100%)"></div></div><span class="d">6 d</span></div>
-      <p class="small">Stages overlap, so they don't add up to 80.</p>
+      <div class="tl-row"><span class="lab">Accounts ready → job start</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
+      <div class="tl-row"><span class="lab">Job start → fieldwork done</span><div><div class="bar work" style="width:100%"></div></div><span class="d">work</span></div>
+      <div class="tl-row"><span class="lab">Fieldwork done → 1st review</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
+      <div class="tl-row"><span class="lab">1st review → points cleared</span><div><div class="bar work" style="width:100%"></div></div><span class="d">work</span></div>
+      <div class="tl-row"><span class="lab">Draft sent → client approves</span><div><div class="bar wait" style="width:100%"></div></div><span class="d">client</span></div>
+      <div class="tl-row"><span class="lab">Signing pages out → back</span><div><div class="bar wait" style="width:100%"></div></div><span class="d">client</span></div>
+      <div class="tl-row"><span class="lab">Partner signs → report circulated</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
     </div>
     <div class="findings">
-      <div class="finding"><span class="num">40%</span><p>of jobs started before the client confirmed the fee.</p></div>
-      <div class="finding"><span class="num">35%</span><p>of jobs ran 30+ days late, most often for internal reasons.</p></div>
-      <div class="finding"><span class="num">4×</span><p>signing pages changed hands about four times per job, on paper.</p></div>
-      <div class="finding"><span class="num">2 logs</span><p>held the same dates for each job; one team re-keyed the other's weekly.</p></div>
+      <div class="finding"><span class="num">Job logs</span><p>gave the dates for every stage, so each wait could be measured as a median.</p></div>
+      <div class="finding"><span class="num">Fee records</span><p>showed whether work started before the client confirmed the fee.</p></div>
+      <div class="finding"><span class="num">Time reports</span><p>showed how much of the elapsed time was booked as audit work.</p></div>
+      <div class="finding"><span class="num">Two logs</span><p>compared side by side showed where the same dates were typed twice.</p></div>
     </div>
   </div>
 </section>
@@ -267,20 +266,19 @@ footer { padding-block: 1.5rem 3rem; }
     <div class="col opps">
       <div class="opp"><h3>No single job record</h3><p>Staff link Excel files by hand.</p></div>
       <div class="opp"><h3>Undefined hand-overs</h3><p>Between the audit team and central support.</p></div>
-      <div class="opp"><h3>Deadline in the wrong place</h3><p>The audit team owns it while the step waits on tax, head office or finance.</p></div>
+      <div class="opp"><h3>Deadline in the wrong place</h3><p>One team owns the deadline while the step waits on another.</p></div>
       <div class="opp"><h3>No fast route</h3><p>A standard case takes the same route as a difficult one.</p></div>
       <div class="opp"><h3>Tools don't connect</h3><p>Built one at a time, they don't pass data on.</p></div>
     </div>
     <div class="col stack">
       <h3 class="sub">Suggested order of work</h3>
       <ol class="order">
-        <li><b>Tax fee wait.</b> Agreed turnaround plus an automatic reminder in the existing approval flow.</li>
-        <li><b>Paper hand-overs.</b> One cover sheet that travels with the pages. Report crossings between teams: 9 → 2.</li>
-        <li><b>Double logs.</b> Share the client ID across logs and read dates instead of re-keying. 8 manual steps removed.</li>
-        <li><b>Payments.</b> One route for payment slips and one payment report.</li>
-        <li><b>Stamp duty.</b> The request starts when the signed letter is saved.</li>
-        <li><b>Pricing.</b> A fee band the Audit Manager can approve: 8 steps → 3 for a standard fee. Awaiting a management decision.</li>
-        <li><b>New-client hand-over and claims.</b> Small fixes when the forms next change.</li>
+        <li><b>Waits on other teams.</b> An agreed turnaround, with an automatic reminder in the approval flow that already exists.</li>
+        <li><b>Paper hand-overs.</b> One cover sheet that travels with the documents, and fewer crossings between teams.</li>
+        <li><b>Double logs.</b> One shared client ID, so dates are read from one log instead of re-keyed into another.</li>
+        <li><b>Payments.</b> One route for payment records and one report.</li>
+        <li><b>A fast route for standard cases.</b> Simple approvals stay with the team instead of going up the chain.</li>
+        <li><b>Smaller fixes.</b> Made when the forms next change.</li>
       </ol>
     </div>
     <div class="phases" aria-label="Project phases">
