@@ -1,0 +1,73 @@
+1
+00:00:01,000 --> 00:00:03,826
+The audit department's
+managers could see very
+
+2
+00:00:03,826 --> 00:00:07,144
+little of how a client job
+moved from start to finish.
+
+3
+00:00:07,194 --> 00:00:10,668
+Many jobs ran late
+and took up a lot of time.
+
+4
+00:00:10,718 --> 00:00:13,322
+And nobody could say where that time went.
+
+5
+00:00:14,322 --> 00:00:18,852
+This project was set up to record
+the department's whole way of working.
+
+6
+00:00:18,902 --> 00:00:24,464
+It began with interviews with every role,
+from senior managers to junior staff.
+
+7
+00:00:24,514 --> 00:00:28,348
+Then it drew the full
+process as 16 diagrams.
+
+8
+00:00:28,398 --> 00:00:33,336
+Each one shows who does a step,
+and where work passes between teams.
+
+9
+00:00:33,386 --> 00:00:36,884
+Next, it collected
+the problems that staff raised.
+
+10
+00:00:36,934 --> 00:00:41,674
+Each one was checked against a full
+year of the department's own records.
+
+11
+00:00:42,674 --> 00:00:47,684
+The diagrams became an interactive map,
+shown here with a made-up firm.
+
+12
+00:00:47,734 --> 00:00:52,408
+Click any step to see who does it,
+and which file or system they use.
+
+13
+00:00:52,458 --> 00:00:56,292
+The records showed that most
+of a job's time is spent waiting.
+
+14
+00:00:56,342 --> 00:01:01,712
+It is waiting between teams, for approvals
+and paperwork, not the work itself.
+
+15
+00:01:01,762 --> 00:01:06,298
+Five root causes now decide what
+the department automates first.
