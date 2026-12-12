@@ -2,7 +2,7 @@
 
 I was asked to record and document the audit department's whole workflow, because management could see very little of how a job moved from start to finish. Many audit jobs were running late and taking a lot of time, and management wanted to know where that time was going. I interviewed every role, mapped the work across three business units, and checked each problem staff raised against the department's own job records. The result was a clear map of the process and a proposal for the first phase of automation.
 
-**The headline finding:** most of an audit job is spent waiting, on the client or in a queue between teams, not doing audit work.
+**The headline finding:** most of an audit job is spent waiting between teams, not doing audit work.
 
 [![Cover: Mapping an audit practice, end to end. Click to watch the 1:13 walkthrough.](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
 
@@ -21,7 +21,7 @@ I was asked to record and document the audit department's whole workflow, becaus
 
 | | |
 |---|---|
-| Roles interviewed | 7, from Senior Manager to Preparer |
+| Roles interviewed | 7, from senior manager to junior staff |
 | Business units mapped | 3 |
 | Workflow pages | 16 |
 | Steps · decisions · hand-offs | 394 · 85 · 124 |
@@ -42,9 +42,9 @@ I was asked to record and document the audit department's whole workflow, becaus
 
 ## The finding
 
-![Most of an audit job is waiting, not audit work. Each stage of the job is marked as audit work, an internal queue or waiting on the client.](docs/images/finding.png)
+![Most of an audit job is waiting between teams, not audit work. Each internal stage of the job is marked as audit work or an internal queue.](docs/images/finding.png)
 
-Most of an audit job's time is spent waiting, either on the client or in a queue between teams, not doing audit work.
+Most of an audit job's time is spent waiting in queues between teams, not doing audit work.
 
 ## How the project ran
 
