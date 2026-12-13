@@ -1,6 +1,6 @@
 # Mapping an audit practice: where does an audit job's time go?
 
-I was asked to record and document the audit department's whole workflow, because management could see very little of how a job moved from start to finish. Many audit jobs were running late and taking a lot of time, and management wanted to know where that time was going. I interviewed every role, mapped the work across three business units, and checked each problem staff raised against the department's own job records. The result was a clear map of the process and a proposal for the first phase of automation.
+I was asked to record and document the audit department's whole workflow, because management could see very little of how a job moved from start to finish. Many audit jobs were running late and taking a lot of time, and management wanted to know where that time was going. I interviewed every role, drew the work across three business units as swimlane diagrams (drawings that show who does each step), and checked each problem staff raised against the department's own job records. The result was a clear map of the process and a proposal for the first phase of automation. I did the work alone, between October and November 2026.
 
 **The headline finding:** most of an audit job is spent waiting between teams, not doing audit work.
 
@@ -24,10 +24,10 @@ I was asked to record and document the audit department's whole workflow, becaus
 | Roles interviewed | 7, from senior manager to junior staff |
 | Business units mapped | 3 |
 | Workflow pages | 16 |
-| Steps · decisions · hand-offs | 394 · 85 · 124 |
+| Steps · decisions · hand-offs (where work passes between teams) | 394 · 85 · 124 |
 | Problems raised by staff | 118, each traced to who raised it |
 | Job records checked | a full year |
-| Root causes found | 5, behind 9 problems |
+| Root causes (the underlying reasons) found | 5, behind 9 problems |
 | Proposal | a 6-step order of work for Phase 1 |
 
 ## Before and now
@@ -81,7 +81,7 @@ flowchart LR
 | Recorded interviews and walkthroughs | who does each step, with which file or system, and how long it takes | transcribed by two speech-to-text models; passages where they disagreed were listened to again |
 | Written follow-ups | answers to gaps found while drawing | added to the drawings |
 | Manager review comments | corrections to the drawings | tracked on the drawing with numbered tags, answered row by row |
-| Job records | dates for every stage of every job in the year | median days per stage, share of late jobs |
+| Job records | dates for every stage of every job in the year | the middle (median) number of days per stage, and the share of late jobs |
 | Fee records | when each fee was confirmed | share of jobs started before the fee was agreed |
 | Time reports | hours booked per stage | how much of the job is real audit work |
 
@@ -89,7 +89,7 @@ Only counts and medians left the firm, and they are not published here. No clien
 
 ## The process explorer
 
-A 16-page PDF of swimlanes is hard to use, so a Python build turns the draw.io drawings into a website. Managers can click any step, follow a job across teams one box at a time, and see every page that uses a given file or system. The demo below is built from a fictional firm that follows the same drawing rules.
+A 16-page PDF of swimlanes is hard to use, so a Python build turns the draw.io drawings into a website. Managers can click any step, follow a job across teams one box at a time, and see every page that uses a given file or system. It is a plain website: there is no server and no database. The Python build writes ordinary files, Cloudflare Pages serves them, and the browser does the rest. The demo below is built from a fictional firm that follows the same drawing rules.
 
 ![Walking through the flow: from the big picture into the fee proposal page, one box at a time, with the YES and NO answers at each decision](docs/images/walk-through.gif)
 
@@ -178,4 +178,4 @@ Published with the manager's agreement, in anonymised form. This repository hold
 
 ## Made by
 
-**trisglenanne9**
+**Christine Lee** (trisglenanne9)
