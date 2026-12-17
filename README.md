@@ -2,13 +2,13 @@
 
 I was asked to record and document the audit department's whole workflow, because management could see very little of how a job moved from start to finish. Many audit jobs were running late and taking a lot of time, and management wanted to know where that time was going. I interviewed every role, drew the work across three business units as swimlane diagrams (drawings that show who does each step), and checked each problem staff raised against the department's own job records. The result was a clear map of the process and a proposal for the first phase of automation. I did the work alone, between October and November 2026.
 
-**The headline finding:** most of an audit job is spent waiting between teams, not doing audit work.
+**The headline finding:** most late jobs lost their time outside the audit work itself, before the job started or in review.
 
-[![Cover: Mapping an audit practice, end to end. Click to watch the 1:13 walkthrough.](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
+[![Cover: Mapping an audit practice, end to end. Click to watch the 1:15 walkthrough.](docs/images/video-cover.png)](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)
 
-🎬 **[Watch the 1:13 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated, with captions): the problem, the approach, then the solution. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
+🎬 **[Watch the 1:15 walkthrough](https://audit-workflow-case-study.pages.dev/media/walkthrough.mp4)** (narrated, with captions): the problem, the approach, then the solution. Also in this repo as [site/media/walkthrough.mp4](site/media/walkthrough.mp4).
 
-> **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. The firm's own results stay with the firm: this page shows the method, not its figures.
+> **About the data:** the firm, its people, its clients and its internal systems are not named. The demo explorer and every screenshot on this page use an invented firm. The firm's counts stay with the firm: this page shows the method and a few rounded shares.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ I was asked to record and document the audit department's whole workflow, becaus
 | Steps · decisions · hand-offs (where work passes between teams) | 394 · 85 · 124 |
 | Problems raised by staff | 118, each traced to who raised it |
 | Job records checked | a full year |
-| Root causes (the underlying reasons) found | 5, behind 9 problems |
+| Problem groups | each with one root cause (the underlying reason) |
 | Proposal | a 6-step order of work for Phase 1 |
 
 ## Before and now
@@ -38,17 +38,17 @@ I was asked to record and document the audit department's whole workflow, becaus
 | **Where the process lived** | in people's heads and in separate drawing files | a website: click any step, any file, any hand-off |
 | **Why jobs ran late** | opinions | 118 problems raised by staff, each checked against the department's own records |
 | **Which files and systems a step uses** | unknown until someone asked | one list: every Excel file, system and chat, and every page that uses it |
-| **What to fix first** | a long wish list | 5 root causes and a suggested order of work |
+| **What to fix first** | a long wish list | problem groups with one root cause each, and a suggested order of work |
 
 ## The finding
 
-![Most of an audit job is waiting between teams, not audit work. Each internal stage of the job is marked as audit work or an internal queue.](docs/images/finding.png)
+![Most late jobs lost their time outside the audit work: 38% before the job started, 14% in the audit work and 47% in review.](docs/images/finding.png)
 
-Most of an audit job's time is spent waiting in queues between teams, not doing audit work.
+Most late jobs lost their time outside the audit work itself: nearly half in review, and more than a third before the job started.
 
 ## How the project ran
 
-![The six stages of the project, as shown on the case study page](docs/images/approach.png)
+![The six stages of the project, and the five steps used to find and rank the problems](docs/images/approach.png)
 
 ## Where the evidence came from
 
@@ -73,7 +73,7 @@ flowchart LR
   JL --> PP
   FEE --> PP
   TIME --> PP
-  PP --> RC["5 root causes"]
+  PP --> RC["Problem groups<br/>by root cause"]
 ```
 
 | Source | What it gave | How it was used |
@@ -85,7 +85,7 @@ flowchart LR
 | Fee records | when each fee was confirmed | share of jobs started before the fee was agreed |
 | Time reports | hours booked per stage | how much of the job is real audit work |
 
-Only counts and medians left the firm, and they are not published here. No client data, recordings or transcripts are in this repository.
+Only counts and medians left the firm. This page shows a few rounded shares, not the counts. No client data, recordings or transcripts are in this repository.
 
 ## The process explorer
 
@@ -142,14 +142,14 @@ A 16-page PDF of swimlanes is hard to use, so a Python build turns the draw.io d
 
 ## Solution proposal
 
-![Solution proposal: five root causes and a suggested order of work](docs/images/solution.png)
+![Solution proposal: the biggest problem groups with their fixes, and a suggested order of work](docs/images/solution.png)
 
 ## What's in this repository
 
 ```
 site/                 The public website
 ├── index.html        The case study page
-├── media/            The 1:13 narrated walkthrough and its cover image
+├── media/            The 1:15 narrated walkthrough and its cover image
 └── demo/             The process explorer, built from a fictional sample firm
 
 tooling/              The code behind the project

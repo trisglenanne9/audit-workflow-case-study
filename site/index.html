@@ -131,6 +131,27 @@ a { color: var(--accent); }
 
 .opp h3 { font: 700 0.95rem/1.15 var(--f-display); }
 
+/* method (five steps), shares bar, problem groups */
+.method.five { grid-template-columns: repeat(5, minmax(9.5rem, 1fr)); min-width: 50rem; }
+.crit { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: var(--t-small); color: var(--muted); }
+.crit b { color: var(--ink); font-weight: 600; }
+.crit span { padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-weight: 500; }
+.shares { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; display: grid; gap: 0.9rem; }
+.share-labels, .share-bar { display: grid; grid-template-columns: 163fr 61fr 201fr; }
+.share-labels > div { padding-right: 0.8rem; min-width: 0; display: grid; gap: 0.25rem; align-content: start; }
+.share-labels h3 { font: 700 0.95rem/1.2 var(--f-display); }
+.share-labels p { font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+.sw { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.4rem; }
+.share-bar { height: 2.4rem; border-radius: 4px; overflow: hidden; }
+.k1 { background: var(--muted); opacity: 0.55; } .k2 { background: var(--accent); } .k3 { background: var(--ink); }
+.groups { display: grid; border-top: 1px solid var(--line); }
+.grp { display: grid; grid-template-columns: 2rem 12rem 1fr 1fr; gap: 1rem; padding-block: 0.95rem; border-bottom: 1px solid var(--line); align-items: start; }
+.grp .n { font: 800 1.4rem/1 var(--f-display); color: var(--accent); }
+.grp h3 { font: 700 0.95rem/1.2 var(--f-display); }
+.grp p { font-size: 0.92rem; color: var(--muted); }
+.grp small { display: block; font: 600 0.68rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+@media (max-width: 760px) { .share-labels { grid-template-columns: 1fr; gap: 0.9rem; } .grp { grid-template-columns: 2rem 1fr; } .grp p { grid-column: 2; } }
+
 footer { padding-block: 1.5rem 3rem; }
 </style>
 </head>
@@ -144,7 +165,7 @@ footer { padding-block: 1.5rem 3rem; }
     <p><a class="btn" href="demo/">Open the demo explorer →</a></p>
     <figure class="video">
       <div class="frame"><video controls preload="none" playsinline poster="media/poster.jpg" src="media/walkthrough.mp4"></video></div>
-      <figcaption class="small">1:13 walkthrough</figcaption>
+      <figcaption class="small">1:15 walkthrough</figcaption>
     </figure>
   </div>
 </header>
@@ -173,34 +194,49 @@ footer { padding-block: 1.5rem 3rem; }
   <div class="wrap">
     <div class="col stack">
       <h2>Approach</h2>
-      <p>From recorded interviews to a reviewed, evidence-backed map.</p>
+      <p>From interviews to a checked map.</p>
     </div>
     <div class="lane-scroll">
       <div class="method">
-        <div class="step"><span class="k">1</span><h3>Interview by role</h3><p>Recorded sessions and walkthroughs with each role, plus written follow-ups over chat.</p></div>
-        <div class="step"><span class="k">2</span><h3>Transcribe twice</h3><p>Two speech-to-text models on every recording; where they disagreed, both readings went back to the owner.</p></div>
-        <div class="step"><span class="k">3</span><h3>Draw swimlanes</h3><p>One page per process, lanes by department then job title, one action per box.</p></div>
-        <div class="step"><span class="k">4</span><h3>Review rounds</h3><p>Manager comments tracked on the drawing with numbered tags and answered row by row.</p></div>
-        <div class="step"><span class="k">5</span><h3>Test against data</h3><p>Each problem checked against job records, fee records and time reports. Counts only, no client data copied.</p></div>
-        <div class="step"><span class="k">6</span><h3>Publish explorer</h3><p>A generated website joins all pages, files and systems so anyone can follow a job across teams.</p></div>
+        <div class="step"><span class="k">1</span><h3>Interview by role</h3><p>Talked to every role.</p></div>
+        <div class="step"><span class="k">2</span><h3>Transcribe twice</h3><p>Two tools typed each recording. Differences were checked.</p></div>
+        <div class="step"><span class="k">3</span><h3>Draw the flow</h3><p>One page per process, one step per box.</p></div>
+        <div class="step"><span class="k">4</span><h3>Review</h3><p>Managers commented. Every comment answered.</p></div>
+        <div class="step"><span class="k">5</span><h3>Test against data</h3><p>Problems checked against the records. No client data copied.</p></div>
+        <div class="step"><span class="k">6</span><h3>Publish explorer</h3><p>A clickable website of the whole flow.</p></div>
       </div>
     </div>
+    <div class="col stack">
+      <h3 class="sub">Finding and ranking the problems</h3>
+      <p class="small">Same five steps for every problem.</p>
+    </div>
+    <div class="lane-scroll">
+      <div class="method five">
+        <div class="step"><span class="k">1</span><h3>Map the workflows</h3><p>Every step, from the interviews.</p></div>
+        <div class="step"><span class="k">2</span><h3>Find the problems</h3><p>In logs and files. Checked with staff.</p></div>
+        <div class="step"><span class="k">3</span><h3>Find the root cause</h3><p>Ask "why?" five times.</p></div>
+        <div class="step"><span class="k">4</span><h3>Group by cause</h3><p>Same cause, same group.</p></div>
+        <div class="step"><span class="k">5</span><h3>Score and rank</h3><p>Four scores, out of 20.</p></div>
+      </div>
+    </div>
+    <div class="crit"><b>Scored on:</b><span>Deadline impact</span><span>Time wasted</span><span>How often</span><span>Effort to fix</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="col stack">
-      <h2>Most of an audit job is waiting, not audit work.</h2>
-      <p class="small">Each internal stage of the job, measured from the department's own records for a full year. The figures stay with the firm.</p>
+      <h2>Most late jobs lost their time outside the audit work</h2>
+      <p class="small">Each late job is counted once, under the stage where it lost the most time. Shares of all late jobs, rounded.</p>
     </div>
-    <div class="tl" role="img" aria-label="The internal stages of an audit job, from management accounts ready to report circulation, marked by whether the time is audit work or an internal queue">
-      <div class="legend"><span><i style="background:var(--accent)"></i>Audit work</span><span><i style="background:var(--muted);opacity:.55"></i>Internal queue</span></div>
-      <div class="tl-row"><span class="lab">Accounts ready → job start</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
-      <div class="tl-row"><span class="lab">Job start → fieldwork done</span><div><div class="bar work" style="width:100%"></div></div><span class="d">work</span></div>
-      <div class="tl-row"><span class="lab">Fieldwork done → 1st review</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
-      <div class="tl-row"><span class="lab">1st review → points cleared</span><div><div class="bar work" style="width:100%"></div></div><span class="d">work</span></div>
-      <div class="tl-row"><span class="lab">Partner signs → report circulated</span><div><div class="bar int" style="width:100%"></div></div><span class="d">queue</span></div>
+    <div class="shares">
+      <div class="share-labels">
+        <div><span class="num">38%</span><h3><i class="sw k1"></i>Before the job starts</h3><p>Preparing, and agreeing the fee.</p></div>
+        <div><span class="num">14%</span><h3><i class="sw k2"></i>The audit work</h3><p>From job start to the work being done.</p></div>
+        <div><span class="num">47%</span><h3><i class="sw k3"></i>Review</h3><p>From the work being done until the report is ready to send.</p></div>
+      </div>
+      <div class="share-bar" role="img" aria-label="38 per cent before the job starts, 14 per cent in the audit work, 47 per cent in review"><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
+      <p class="small"><b>About 6 in 7 late jobs</b> lost most of their time outside the audit work itself.</p>
     </div>
     <div class="findings">
       <div class="finding"><span class="num">Job records</span><p>gave the dates for every stage, so each wait could be measured as a median.</p></div>
@@ -259,24 +295,23 @@ footer { padding-block: 1.5rem 3rem; }
       <span class="eyebrow">Where it goes next</span>
       <h2>Solution proposal</h2>
       <span class="status">Proposal stage · Phase 1 next</span>
-      <p>Five root causes sit behind 9 problems.</p>
+      <p>Four big problem areas, and a fix for each.</p>
     </div>
-    <div class="col opps">
-      <div class="opp"><h3>No single job record</h3><p>Staff link Excel files by hand.</p></div>
-      <div class="opp"><h3>Undefined hand-overs</h3><p>Between the audit team and central support.</p></div>
-      <div class="opp"><h3>Deadline in the wrong place</h3><p>One team owns the deadline while the step waits on another.</p></div>
-      <div class="opp"><h3>No fast route</h3><p>A standard case takes the same route as a difficult one.</p></div>
-      <div class="opp"><h3>Tools don't connect</h3><p>Built one at a time, they don't pass data on.</p></div>
+    <div class="groups">
+      <div class="grp"><span class="n">1</span><h3>Job tracking</h3><p><small>Root cause</small>Job data is typed by hand into one log.</p><p><small>Fix</small>One job record, filled automatically.</p></div>
+      <div class="grp"><span class="n">2</span><h3>Reviews</h3><p><small>Root cause</small>Few reviewers, and basic mistakes reach them.</p><p><small>Fix</small>Self-check first. Share reviews by workload.</p></div>
+      <div class="grp"><span class="n">3</span><h3>Fee approval</h3><p><small>Root cause</small>The fee is set late, then approved level by level.</p><p><small>Fix</small>One approval covering several years.</p></div>
+      <div class="grp"><span class="n">4</span><h3>Paperwork</h3><p><small>Root cause</small>No clear owner. Paper passes through many hands.</p><p><small>Fix</small>One hand-over checklist.</p></div>
     </div>
     <div class="col stack">
-      <h3 class="sub">Suggested order of work</h3>
+      <h3 class="sub">Order of work</h3>
       <ol class="order">
-        <li><b>Waits on other teams.</b> An agreed turnaround, with an automatic reminder in the approval flow that already exists.</li>
-        <li><b>Paper hand-overs.</b> One cover sheet that travels with the documents, and fewer crossings between teams.</li>
-        <li><b>Double logs.</b> One shared client ID, so dates are read from one log instead of re-keyed into another.</li>
-        <li><b>Payments.</b> One route for payment records and one report.</li>
-        <li><b>A fast route for standard cases.</b> Simple approvals stay with the team instead of going up the chain.</li>
-        <li><b>Smaller fixes.</b> Made when the forms next change.</li>
+        <li><b>Waits on other teams.</b> Set a time limit and send reminders.</li>
+        <li><b>Paper hand-overs.</b> One cover sheet, fewer passes.</li>
+        <li><b>Double logs.</b> One client ID. Type dates once.</li>
+        <li><b>Payments.</b> One record, one report.</li>
+        <li><b>Fast route.</b> The team approves simple cases.</li>
+        <li><b>Small fixes.</b> When the forms next change.</li>
       </ol>
     </div>
     <div class="phases" aria-label="Project phases">
@@ -287,7 +322,7 @@ footer { padding-block: 1.5rem 3rem; }
 
 <footer>
   <div class="wrap">
-    <p class="small">Anonymised: the firm, people, clients and systems are not named. Figures are rounded medians and counts.</p>
+    <p class="small">Anonymised: the firm, people, clients and systems are not named. Figures are rounded shares.</p>
   </div>
 </footer>
 </body>

@@ -58,16 +58,20 @@ Click any step to see who does it,
 and which file or system they use.
 
 13
-00:00:52,458 --> 00:00:56,292
-The records showed that most
-of a job's time is spent waiting.
+00:00:52,458 --> 00:00:57,300
+The records showed that most late jobs
+lost their time outside the audit work.
 
 14
-00:00:56,342 --> 00:01:01,712
-It is waiting between teams, for approvals
-and paperwork, not the work itself.
+00:00:57,350 --> 00:00:59,354
+Nearly half lost it in review.
 
 15
-00:01:01,762 --> 00:01:06,298
-Five root causes now decide what
-the department automates first.
+00:00:59,354 --> 00:01:02,960
+More than a third lost it
+before the job even started.
+
+16
+00:01:03,010 --> 00:01:08,602
+The biggest problems fall into four areas,
+and each one has a proposed fix.
